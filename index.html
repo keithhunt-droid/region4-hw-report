@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<!--
+    Region 4 P&L Recap Report
+    Generated: 2026-02-19 21:17:01
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Region 4 - Health & Wellness P&L Recap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+    <style>
+        *{box-sizing:border-box}
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:#f8f9fa;margin:0;padding:0;-webkit-text-size-adjust:100%}
+        .walmart-blue{color:#0053e2}.walmart-blue-bg{background:#0053e2}
+        .walmart-spark{color:#ffc220}.walmart-spark-bg{background:#ffc220}
+        .card{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.1);overflow:hidden}
+        .metric-positive{color:#2a8703}.metric-negative{color:#ea1100}.metric-neutral{color:#6b7280}
+        .tab-active{border-bottom:3px solid #0053e2;color:#0053e2;font-weight:600}
+        .tab-inactive{border-bottom:3px solid transparent;color:#6b7280}
+        .tab-inactive:hover{color:#0053e2;border-bottom-color:#0053e2;opacity:.6}
+        .chart-container{position:relative}
+        table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;text-align:right;font-size:.75rem}
+        th:first-child,td:first-child{text-align:left}
+        th{background:#f8fafc;border-bottom:2px solid #e2e8f0;font-weight:600;color:#374151;white-space:nowrap}
+        td{border-bottom:1px solid #f1f5f9}tr:hover td{background:#f8fafc}
+        .section-title{font-size:1.1rem;font-weight:700;color:#1f2937;margin-bottom:.5rem}
+        .section-subtitle{font-size:.75rem;color:#6b7280;margin-bottom:.75rem}
+        .idx-pill{display:inline-block;padding:2px 6px;border-radius:9999px;font-weight:700;font-size:.7rem;white-space:nowrap}
+        .idx-good{background:#dcfce7;color:#166534}.idx-warn{background:#fef9c3;color:#854d0e}.idx-bad{background:#fee2e2;color:#991b1b}
+        .scroll-box{max-height:400px;overflow-y:auto;overflow-x:auto;border:1px solid #e5e7eb;border-radius:8px;-webkit-overflow-scrolling:touch}
+        .scroll-box thead th{position:sticky;top:0;z-index:2;background:#f8fafc}
+        .count-card{text-align:center;padding:1rem}
+        .count-num{font-size:2rem;font-weight:800;line-height:1}
+        .count-label{font-size:.75rem;color:#6b7280;margin-top:.25rem}
+        /* Talking Points Sidebar */
+        .tp-sidebar{position:relative}
+        .tp-bullet{padding:8px 10px;border-left:3px solid #0053e2;background:#f0f4ff;margin-bottom:6px;border-radius:0 8px 8px 0;font-size:.75rem;color:#1e3a5f;line-height:1.35}
+        .tp-bullet.highlight{border-left-color:#ffc220;background:#fffbeb}
+        .tp-bullet.caution{border-left-color:#ea1100;background:#fef2f2}
+        .tp-header{font-size:.85rem;font-weight:700;color:#0053e2;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+        .tp-section{font-weight:700;font-size:0.75rem;color:#0053e2;margin:10px 0 4px;border-bottom:1px solid #e5e7eb;padding-bottom:3px}
+        /* Department card colors */
+        .dept-d38{border-left:4px solid #0053e2}
+        .dept-d40{border-left:4px solid #ffc220}
+        .dept-d49{border-left:4px solid #2a8703}
+        .dept-header-d38{background:linear-gradient(135deg,#0053e2 0%,#0066ff 100%);color:#fff}
+        .dept-header-d40{background:linear-gradient(135deg,#ffc220 0%,#ffcc44 100%);color:#1f2937}
+        .dept-header-d49{background:linear-gradient(135deg,#2a8703 0%,#3ca00f 100%);color:#fff}
+        /* Mobile-first responsive */
+        @media print{.no-print{display:none!important}.main-col{width:100%!important}}
+        @media(max-width:1024px){.tp-col{display:none}.main-col{width:100%!important}}
+        @media(max-width:768px){
+            body{padding:8px!important}
+            .card{border-radius:8px;margin-bottom:12px}
+            .section-title{font-size:1rem}
+            .grid{gap:8px!important}
+            th,td{padding:4px 6px;font-size:.7rem}
+            .idx-pill{padding:1px 5px;font-size:.65rem}
+            .text-2xl{font-size:1.25rem!important}
+            .text-xl{font-size:1rem!important}
+            .p-4{padding:12px!important}
+            .mb-5{margin-bottom:12px!important}
+            .gap-4{gap:8px!important}
+            .gap-5{gap:10px!important}
+            #tabNav{overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;padding-bottom:8px}
+            #tabNav button{font-size:.8rem;padding:8px 12px;flex-shrink:0}
+        }
+        @media(max-width:480px){
+            body{padding:4px!important}
+            h1{font-size:1.25rem!important}
+            .card{border-radius:6px}
+            .section-title{font-size:.9rem}
+            .grid-cols-2{grid-template-columns:1fr!important}
+            .grid-cols-3{grid-template-columns:1fr!important}
+            .grid-cols-4{grid-template-columns:repeat(2,1fr)!important}
+            th,td{padding:3px 4px;font-size:.65rem}
+            .idx-pill{padding:1px 4px;font-size:.6rem}
+            .text-2xl{font-size:1.1rem!important}
+            .text-xl{font-size:.9rem!important}
+            .text-xs{font-size:.6rem!important}
+            .p-4{padding:8px!important}
+            .p-3{padding:6px!important}
+            .chart-container,.scroll-box{min-height:2}
+            #tabNav button{font-size:.7rem;padding:6px 10px}
+        }
+    </style>
+</head>
+<body class="p-4 md:p-6">
+    <div class="max-w-[1600px] mx-auto">
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold walmart-blue">Health & Wellness P&L Recap</h1>
+                <p class="text-gray-500 mt-1">Region 4 | January & YTD FY26</p>
+            </div>
+            <div class="text-right no-print">
+                <span class="inline-block walmart-spark-bg text-gray-900 font-semibold px-4 py-2 rounded-lg text-sm">&#9733; Region 4 Review</span>
+            </div>
+        </div>
+        
+        <div class="flex gap-6 mb-5 border-b border-gray-200 no-print" id="tabNav">
+            <button class="pb-3 tab-active" data-tab="overview" onclick="switchTab('overview')">Executive Overview</button>
+            <button class="pb-3 tab-inactive" data-tab="d38" onclick="switchTab('d38')">D38 - Pharmacy</button>
+            <button class="pb-3 tab-inactive" data-tab="d40" onclick="switchTab('d40')">D40 - OTC</button>
+            <button class="pb-3 tab-inactive" data-tab="d49" onclick="switchTab('d49')">D49 - Optical</button>
+        </div>
+        
+        <div class="flex gap-6">
+            <div class="main-col" style="flex:1;min-width:0;">
+                <div id="tab-overview"></div>
+                <div id="tab-d38" class="hidden"></div>
+                <div id="tab-d40" class="hidden"></div>
+                <div id="tab-d49" class="hidden"></div>
+            </div>
+            <div class="tp-col no-print" style="width:300px;flex-shrink:0;">
+                <div id="talkingPoints" class="tp-sidebar"></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+Chart.register(ChartDataLabels);
+
+const DATA = {"d38": [{"BU": "East", "Region No.": 4.0, "Market No.": 29, "Account": "Scripts", "TY_Act_SM": 110492.0, "TY_Plan_SM": 106969.0, "LY_Act_SM": 108102.0, "Var_Plan_SM": 3523.0, "Index_Plan_SM": 103.29347754957044, "Pct_Var_LY_SM": 2.21, "TY_Act_YTD": 1291358.0, "TY_Plan_YTD": 1297850.0, "LY_Act_YTD": 1275664.0, "Var_Plan_YTD": -6492.0, "Index_Plan_YTD": 99.49978811110684, "Pct_Var_LY_YTD": 1.23, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 29, "Account": "Net Sales", "TY_Act_SM": 7137105.0, "TY_Plan_SM": 8278200.0, "LY_Act_SM": 7118228.0, "Var_Plan_SM": -1141094.0, "Index_Plan_SM": 86.21566925728756, "Pct_Var_LY_SM": 0.27, "TY_Act_YTD": 95335758.0, "TY_Plan_YTD": 99320334.0, "LY_Act_YTD": 85345954.0, "Var_Plan_YTD": -3984576.0, "Index_Plan_YTD": 95.98815695645847, "Pct_Var_LY_YTD": 11.709999999999999, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 29, "Account": "Associate Wages", "TY_Act_SM": 249389.0, "TY_Plan_SM": 255434.0, "LY_Act_SM": 223973.0, "Var_Plan_SM": -6046.0, "Index_Plan_SM": 97.63322516453361, "Pct_Var_LY_SM": 11.35, "TY_Act_YTD": 2794389.0, "TY_Plan_YTD": 3078020.0, "LY_Act_YTD": 2651738.0, "Var_Plan_YTD": -283631.0, "Index_Plan_YTD": 90.7852911759924, "Pct_Var_LY_YTD": 5.38, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 29, "Account": "Management Salaries", "TY_Act_SM": 367820.0, "TY_Plan_SM": 356471.0, "LY_Act_SM": 348191.0, "Var_Plan_SM": 11349.0, "Index_Plan_SM": 103.18374685998457, "Pct_Var_LY_SM": 5.64, "TY_Act_YTD": 4293754.0, "TY_Plan_YTD": 4268317.0, "LY_Act_YTD": 4294476.0, "Var_Plan_YTD": 25436.0, "Index_Plan_YTD": 100.59592943071307, "Pct_Var_LY_YTD": -0.02, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 29, "Account": "Operating Income", "TY_Act_SM": 311619.0, "TY_Plan_SM": 269026.0, "LY_Act_SM": 124180.0, "Var_Plan_SM": 42593.0, "Index_Plan_SM": 115.83237679629477, "Pct_Var_LY_SM": 151.0, "TY_Act_YTD": 1912390.0, "TY_Plan_YTD": 1873574.0, "LY_Act_YTD": 1044467.0, "Var_Plan_YTD": 38816.0, "Index_Plan_YTD": 102.07175753239073, "Pct_Var_LY_YTD": 83.1, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 35, "Account": "Scripts", "TY_Act_SM": 133319.0, "TY_Plan_SM": 136561.0, "LY_Act_SM": 139519.0, "Var_Plan_SM": -3242.0, "Index_Plan_SM": 97.62596934703173, "Pct_Var_LY_SM": -4.44, "TY_Act_YTD": 1637937.0, "TY_Plan_YTD": 1612787.0, "LY_Act_YTD": 1605823.0, "Var_Plan_YTD": 25150.0, "Index_Plan_YTD": 101.55941237125548, "Pct_Var_LY_YTD": 2.0, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 35, "Account": "Net Sales", "TY_Act_SM": 7688179.0, "TY_Plan_SM": 8621264.0, "LY_Act_SM": 8347007.0, "Var_Plan_SM": -933085.0, "Index_Plan_SM": 89.17693851745815, "Pct_Var_LY_SM": -7.89, "TY_Act_YTD": 110696995.0, "TY_Plan_YTD": 106790385.0, "LY_Act_YTD": 96552317.0, "Var_Plan_YTD": 3906609.0, "Index_Plan_YTD": 103.65820317600034, "Pct_Var_LY_YTD": 14.649999999999999, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 35, "Account": "Associate Wages", "TY_Act_SM": 259894.0, "TY_Plan_SM": 282300.0, "LY_Act_SM": 261913.0, "Var_Plan_SM": -22405.0, "Index_Plan_SM": 92.06329217458882, "Pct_Var_LY_SM": -0.77, "TY_Act_YTD": 3202131.0, "TY_Plan_YTD": 3265472.0, "LY_Act_YTD": 3046309.0, "Var_Plan_YTD": -63342.0, "Index_Plan_YTD": 98.06026199382039, "Pct_Var_LY_YTD": 5.12, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 35, "Account": "Management Salaries", "TY_Act_SM": 400256.0, "TY_Plan_SM": 387190.0, "LY_Act_SM": 396231.0, "Var_Plan_SM": 13066.0, "Index_Plan_SM": 103.37450005139597, "Pct_Var_LY_SM": 1.02, "TY_Act_YTD": 4633048.0, "TY_Plan_YTD": 4563110.0, "LY_Act_YTD": 4619865.0, "Var_Plan_YTD": 69938.0, "Index_Plan_YTD": 101.53268192825924, "Pct_Var_LY_YTD": 0.29, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 35, "Account": "Operating Income", "TY_Act_SM": 234340.0, "TY_Plan_SM": 320943.0, "LY_Act_SM": 60621.0, "Var_Plan_SM": -86603.0, "Index_Plan_SM": 73.0160163929395, "Pct_Var_LY_SM": 287.0, "TY_Act_YTD": 2728092.0, "TY_Plan_YTD": 2275939.0, "LY_Act_YTD": 1753899.0, "Var_Plan_YTD": 452152.0, "Index_Plan_YTD": 119.86663465174921, "Pct_Var_LY_YTD": 55.54, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 36, "Account": "Scripts", "TY_Act_SM": 171892.0, "TY_Plan_SM": 164346.0, "LY_Act_SM": 168324.0, "Var_Plan_SM": 7546.0, "Index_Plan_SM": 104.59153249850924, "Pct_Var_LY_SM": 2.12, "TY_Act_YTD": 2029601.0, "TY_Plan_YTD": 1998709.0, "LY_Act_YTD": 1995281.0, "Var_Plan_YTD": 30892.0, "Index_Plan_YTD": 101.54559768330458, "Pct_Var_LY_YTD": 1.72, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 36, "Account": "Net Sales", "TY_Act_SM": 9949406.0, "TY_Plan_SM": 10291511.0, "LY_Act_SM": 10279905.0, "Var_Plan_SM": -342104.0, "Index_Plan_SM": 96.67585889335857, "Pct_Var_LY_SM": -3.2099999999999995, "TY_Act_YTD": 137735455.0, "TY_Plan_YTD": 131134403.0, "LY_Act_YTD": 123091613.0, "Var_Plan_YTD": 6601052.0, "Index_Plan_YTD": 105.03380656676077, "Pct_Var_LY_YTD": 11.899999999999999, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 36, "Account": "Associate Wages", "TY_Act_SM": 316017.0, "TY_Plan_SM": 328782.0, "LY_Act_SM": 301330.0, "Var_Plan_SM": -12764.0, "Index_Plan_SM": 96.11766937649759, "Pct_Var_LY_SM": 4.87, "TY_Act_YTD": 3655488.0, "TY_Plan_YTD": 3917752.0, "LY_Act_YTD": 3429507.0, "Var_Plan_YTD": -262264.0, "Index_Plan_YTD": 93.30576041170062, "Pct_Var_LY_YTD": 6.59, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 36, "Account": "Management Salaries", "TY_Act_SM": 461137.0, "TY_Plan_SM": 480858.0, "LY_Act_SM": 482867.0, "Var_Plan_SM": -19721.0, "Index_Plan_SM": 95.8988795566324, "Pct_Var_LY_SM": -4.5, "TY_Act_YTD": 5665392.0, "TY_Plan_YTD": 5719505.0, "LY_Act_YTD": 5754372.0, "Var_Plan_YTD": -54113.0, "Index_Plan_YTD": 99.0538791712262, "Pct_Var_LY_YTD": -1.55, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 36, "Account": "Operating Income", "TY_Act_SM": 460009.0, "TY_Plan_SM": 402302.0, "LY_Act_SM": 174368.0, "Var_Plan_SM": 57707.0, "Index_Plan_SM": 114.34415328114818, "Pct_Var_LY_SM": 164.0, "TY_Act_YTD": 4300758.0, "TY_Plan_YTD": 3029274.0, "LY_Act_YTD": 3376878.0, "Var_Plan_YTD": 1271484.0, "Index_Plan_YTD": 141.9732233197331, "Pct_Var_LY_YTD": 27.36, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 37, "Account": "Scripts", "TY_Act_SM": 146037.0, "TY_Plan_SM": 138990.0, "LY_Act_SM": 138469.0, "Var_Plan_SM": 7047.0, "Index_Plan_SM": 105.07014893157782, "Pct_Var_LY_SM": 5.47, "TY_Act_YTD": 1664523.0, "TY_Plan_YTD": 1640397.0, "LY_Act_YTD": 1588972.0, "Var_Plan_YTD": 24126.0, "Index_Plan_YTD": 101.47074153390916, "Pct_Var_LY_YTD": 4.75, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 37, "Account": "Net Sales", "TY_Act_SM": 8241113.0, "TY_Plan_SM": 8582557.0, "LY_Act_SM": 7758336.0, "Var_Plan_SM": -341444.0, "Index_Plan_SM": 96.02164985092054, "Pct_Var_LY_SM": 6.22, "TY_Act_YTD": 107280901.0, "TY_Plan_YTD": 101443416.0, "LY_Act_YTD": 89109628.0, "Var_Plan_YTD": 5837485.0, "Index_Plan_YTD": 105.75442480610377, "Pct_Var_LY_YTD": 20.39, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 37, "Account": "Associate Wages", "TY_Act_SM": 259634.0, "TY_Plan_SM": 261651.0, "LY_Act_SM": 232736.0, "Var_Plan_SM": -2016.0, "Index_Plan_SM": 99.2293964672604, "Pct_Var_LY_SM": 11.559999999999999, "TY_Act_YTD": 2851630.0, "TY_Plan_YTD": 3121848.0, "LY_Act_YTD": 2667931.0, "Var_Plan_YTD": -270218.0, "Index_Plan_YTD": 91.34430191033537, "Pct_Var_LY_YTD": 6.890000000000001, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 37, "Account": "Management Salaries", "TY_Act_SM": 372898.0, "TY_Plan_SM": 347500.0, "LY_Act_SM": 374585.0, "Var_Plan_SM": 25397.0, "Index_Plan_SM": 107.30855091225087, "Pct_Var_LY_SM": -0.44999999999999996, "TY_Act_YTD": 4273656.0, "TY_Plan_YTD": 4159817.0, "LY_Act_YTD": 4123556.0, "Var_Plan_YTD": 113839.0, "Index_Plan_YTD": 102.73663761449203, "Pct_Var_LY_YTD": 3.64, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 37, "Account": "Operating Income", "TY_Act_SM": 460022.0, "TY_Plan_SM": 523160.0, "LY_Act_SM": 186581.0, "Var_Plan_SM": -63138.0, "Index_Plan_SM": 87.93141443492367, "Pct_Var_LY_SM": 147.0, "TY_Act_YTD": 4749663.0, "TY_Plan_YTD": 4139790.0, "LY_Act_YTD": 3329394.0, "Var_Plan_YTD": 609873.0, "Index_Plan_YTD": 114.73196766064274, "Pct_Var_LY_YTD": 42.66, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 38, "Account": "Scripts", "TY_Act_SM": 203811.0, "TY_Plan_SM": 217660.0, "LY_Act_SM": 206885.0, "Var_Plan_SM": -13849.0, "Index_Plan_SM": 93.63732426720574, "Pct_Var_LY_SM": -1.49, "TY_Act_YTD": 2435700.0, "TY_Plan_YTD": 2434365.0, "LY_Act_YTD": 2344292.0, "Var_Plan_YTD": 1335.0, "Index_Plan_YTD": 100.05483976314152, "Pct_Var_LY_YTD": 3.9, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 38, "Account": "Net Sales", "TY_Act_SM": 11377577.0, "TY_Plan_SM": 13671156.0, "LY_Act_SM": 11885151.0, "Var_Plan_SM": -2293579.0, "Index_Plan_SM": 83.22322744039798, "Pct_Var_LY_SM": -4.2700000000000005, "TY_Act_YTD": 159771338.0, "TY_Plan_YTD": 158424366.0, "LY_Act_YTD": 139480180.0, "Var_Plan_YTD": 1346972.0, "Index_Plan_YTD": 100.85023049534276, "Pct_Var_LY_YTD": 14.549999999999999, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 38, "Account": "Associate Wages", "TY_Act_SM": 372227.0, "TY_Plan_SM": 401960.0, "LY_Act_SM": 370230.0, "Var_Plan_SM": -29733.0, "Index_Plan_SM": 92.60289497203156, "Pct_Var_LY_SM": 0.54, "TY_Act_YTD": 4355095.0, "TY_Plan_YTD": 4452393.0, "LY_Act_YTD": 3950076.0, "Var_Plan_YTD": -97298.0, "Index_Plan_YTD": 97.81471128563372, "Pct_Var_LY_YTD": 10.25, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 38, "Account": "Management Salaries", "TY_Act_SM": 545015.0, "TY_Plan_SM": 551170.0, "LY_Act_SM": 530292.0, "Var_Plan_SM": -6155.0, "Index_Plan_SM": 98.88324065952962, "Pct_Var_LY_SM": 2.78, "TY_Act_YTD": 6258740.0, "TY_Plan_YTD": 6332957.0, "LY_Act_YTD": 6125710.0, "Var_Plan_YTD": -74218.0, "Index_Plan_YTD": 98.82807043672844, "Pct_Var_LY_YTD": 2.17, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 38, "Account": "Operating Income", "TY_Act_SM": 539719.0, "TY_Plan_SM": 549164.0, "LY_Act_SM": 231628.0, "Var_Plan_SM": -9446.0, "Index_Plan_SM": 98.28001615399509, "Pct_Var_LY_SM": 133.0, "TY_Act_YTD": 4932378.0, "TY_Plan_YTD": 4622035.0, "LY_Act_YTD": 3986797.0, "Var_Plan_YTD": 310344.0, "Index_Plan_YTD": 106.71444302905056, "Pct_Var_LY_YTD": 23.72, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 39, "Account": "Scripts", "TY_Act_SM": 120212.0, "TY_Plan_SM": 119728.0, "LY_Act_SM": 120773.0, "Var_Plan_SM": 484.0, "Index_Plan_SM": 100.40424963250034, "Pct_Var_LY_SM": -0.45999999999999996, "TY_Act_YTD": 1434705.0, "TY_Plan_YTD": 1407595.0, "LY_Act_YTD": 1387233.0, "Var_Plan_YTD": 27110.0, "Index_Plan_YTD": 101.92598012922751, "Pct_Var_LY_YTD": 3.42, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 39, "Account": "Net Sales", "TY_Act_SM": 6539503.0, "TY_Plan_SM": 7457448.0, "LY_Act_SM": 6661491.0, "Var_Plan_SM": -917945.0, "Index_Plan_SM": 87.69089674966486, "Pct_Var_LY_SM": -1.83, "TY_Act_YTD": 89446691.0, "TY_Plan_YTD": 85140668.0, "LY_Act_YTD": 76509293.0, "Var_Plan_YTD": 4306022.0, "Index_Plan_YTD": 105.05753860741646, "Pct_Var_LY_YTD": 16.91, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 39, "Account": "Associate Wages", "TY_Act_SM": 231435.0, "TY_Plan_SM": 232924.0, "LY_Act_SM": 223109.0, "Var_Plan_SM": -1489.0, "Index_Plan_SM": 99.36076183430364, "Pct_Var_LY_SM": 3.73, "TY_Act_YTD": 2717746.0, "TY_Plan_YTD": 2678567.0, "LY_Act_YTD": 2576806.0, "Var_Plan_YTD": 39178.0, "Index_Plan_YTD": 101.46265351195815, "Pct_Var_LY_YTD": 5.47, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 39, "Account": "Management Salaries", "TY_Act_SM": 338071.0, "TY_Plan_SM": 325404.0, "LY_Act_SM": 317032.0, "Var_Plan_SM": 12668.0, "Index_Plan_SM": 103.8928673982458, "Pct_Var_LY_SM": 6.64, "TY_Act_YTD": 3878649.0, "TY_Plan_YTD": 3856865.0, "LY_Act_YTD": 3793564.0, "Var_Plan_YTD": 21784.0, "Index_Plan_YTD": 100.56481571150829, "Pct_Var_LY_YTD": 2.2399999999999998, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 39, "Account": "Operating Income", "TY_Act_SM": 336042.0, "TY_Plan_SM": 356070.0, "LY_Act_SM": 167578.0, "Var_Plan_SM": -20028.0, "Index_Plan_SM": 94.37524029651433, "Pct_Var_LY_SM": 101.0, "TY_Act_YTD": 3180762.0, "TY_Plan_YTD": 2612362.0, "LY_Act_YTD": 2066714.0, "Var_Plan_YTD": 568400.0, "Index_Plan_YTD": 121.75808389514131, "Pct_Var_LY_YTD": 53.900000000000006, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 41, "Account": "Scripts", "TY_Act_SM": 140351.0, "TY_Plan_SM": 143561.0, "LY_Act_SM": 140275.0, "Var_Plan_SM": -3210.0, "Index_Plan_SM": 97.7640166897695, "Pct_Var_LY_SM": 0.05, "TY_Act_YTD": 1666392.0, "TY_Plan_YTD": 1671761.0, "LY_Act_YTD": 1634173.0, "Var_Plan_YTD": -5369.0, "Index_Plan_YTD": 99.67884165260465, "Pct_Var_LY_YTD": 1.97, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 41, "Account": "Net Sales", "TY_Act_SM": 8365640.0, "TY_Plan_SM": 8736985.0, "LY_Act_SM": 8701178.0, "Var_Plan_SM": -371345.0, "Index_Plan_SM": 95.74973385526765, "Pct_Var_LY_SM": -3.8600000000000003, "TY_Act_YTD": 115218597.0, "TY_Plan_YTD": 114335521.0, "LY_Act_YTD": 104489669.0, "Var_Plan_YTD": 883076.0, "Index_Plan_YTD": 100.77235465540736, "Pct_Var_LY_YTD": 10.27, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 41, "Account": "Associate Wages", "TY_Act_SM": 269144.0, "TY_Plan_SM": 270381.0, "LY_Act_SM": 251011.0, "Var_Plan_SM": -1238.0, "Index_Plan_SM": 99.54221704813212, "Pct_Var_LY_SM": 7.22, "TY_Act_YTD": 3051464.0, "TY_Plan_YTD": 3099674.0, "LY_Act_YTD": 2785934.0, "Var_Plan_YTD": -48210.0, "Index_Plan_YTD": 98.44467813500566, "Pct_Var_LY_YTD": 9.53, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 41, "Account": "Management Salaries", "TY_Act_SM": 384967.0, "TY_Plan_SM": 400157.0, "LY_Act_SM": 395563.0, "Var_Plan_SM": -15190.0, "Index_Plan_SM": 96.20399499426811, "Pct_Var_LY_SM": -2.68, "TY_Act_YTD": 4620887.0, "TY_Plan_YTD": 4746744.0, "LY_Act_YTD": 4491803.0, "Var_Plan_YTD": -125857.0, "Index_Plan_YTD": 97.34856189253034, "Pct_Var_LY_YTD": 2.87, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 41, "Account": "Operating Income", "TY_Act_SM": 290241.0, "TY_Plan_SM": 297856.0, "LY_Act_SM": 48098.0, "Var_Plan_SM": -7615.0, "Index_Plan_SM": 97.44341070790561, "Pct_Var_LY_SM": 503.0, "TY_Act_YTD": 2860010.0, "TY_Plan_YTD": 2418759.0, "LY_Act_YTD": 2390060.0, "Var_Plan_YTD": 441251.0, "Index_Plan_YTD": 118.24284643211132, "Pct_Var_LY_YTD": 19.66, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 42, "Account": "Scripts", "TY_Act_SM": 149202.0, "TY_Plan_SM": 155557.0, "LY_Act_SM": 154188.0, "Var_Plan_SM": -6355.0, "Index_Plan_SM": 95.91468079224978, "Pct_Var_LY_SM": -3.2300000000000004, "TY_Act_YTD": 1793978.0, "TY_Plan_YTD": 1767421.0, "LY_Act_YTD": 1737398.0, "Var_Plan_YTD": 26557.0, "Index_Plan_YTD": 101.50258483971844, "Pct_Var_LY_YTD": 3.26, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 42, "Account": "Net Sales", "TY_Act_SM": 8459262.0, "TY_Plan_SM": 8983857.0, "LY_Act_SM": 8617163.0, "Var_Plan_SM": -524595.0, "Index_Plan_SM": 94.16069238591722, "Pct_Var_LY_SM": -1.83, "TY_Act_YTD": 114843691.0, "TY_Plan_YTD": 110762940.0, "LY_Act_YTD": 99354306.0, "Var_Plan_YTD": 4080751.0, "Index_Plan_YTD": 103.68422063367709, "Pct_Var_LY_YTD": 15.590000000000002, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 42, "Account": "Associate Wages", "TY_Act_SM": 269084.0, "TY_Plan_SM": 290324.0, "LY_Act_SM": 274157.0, "Var_Plan_SM": -21240.0, "Index_Plan_SM": 92.6840532426575, "Pct_Var_LY_SM": -1.8499999999999999, "TY_Act_YTD": 3231771.0, "TY_Plan_YTD": 3272478.0, "LY_Act_YTD": 2983115.0, "Var_Plan_YTD": -40707.0, "Index_Plan_YTD": 98.75608912036657, "Pct_Var_LY_YTD": 8.34, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 42, "Account": "Management Salaries", "TY_Act_SM": 391245.0, "TY_Plan_SM": 405399.0, "LY_Act_SM": 397653.0, "Var_Plan_SM": -14154.0, "Index_Plan_SM": 96.50867855628037, "Pct_Var_LY_SM": -1.6099999999999999, "TY_Act_YTD": 4691611.0, "TY_Plan_YTD": 4785516.0, "LY_Act_YTD": 4647791.0, "Var_Plan_YTD": -93905.0, "Index_Plan_YTD": 98.03771825524466, "Pct_Var_LY_YTD": 0.9400000000000001, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 42, "Account": "Operating Income", "TY_Act_SM": 408726.0, "TY_Plan_SM": 387801.0, "LY_Act_SM": 153444.0, "Var_Plan_SM": 20925.0, "Index_Plan_SM": 105.39578240625443, "Pct_Var_LY_SM": 166.0, "TY_Act_YTD": 3450301.0, "TY_Plan_YTD": 2839747.0, "LY_Act_YTD": 2406526.0, "Var_Plan_YTD": 610554.0, "Index_Plan_YTD": 121.50028837071902, "Pct_Var_LY_YTD": 43.37, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 294, "Account": "Scripts", "TY_Act_SM": 127216.0, "TY_Plan_SM": 132909.0, "LY_Act_SM": 126537.0, "Var_Plan_SM": -5693.0, "Index_Plan_SM": 95.71661813722172, "Pct_Var_LY_SM": 0.54, "TY_Act_YTD": 1519410.0, "TY_Plan_YTD": 1574048.0, "LY_Act_YTD": 1514320.0, "Var_Plan_YTD": -54638.0, "Index_Plan_YTD": 96.52882250096566, "Pct_Var_LY_YTD": 0.33999999999999997, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 294, "Account": "Net Sales", "TY_Act_SM": 8166115.0, "TY_Plan_SM": 9851274.0, "LY_Act_SM": 8173216.0, "Var_Plan_SM": -1685159.0, "Index_Plan_SM": 82.89400087797377, "Pct_Var_LY_SM": -0.09, "TY_Act_YTD": 111951342.0, "TY_Plan_YTD": 106854918.0, "LY_Act_YTD": 94525288.0, "Var_Plan_YTD": 5096424.0, "Index_Plan_YTD": 104.76948040850948, "Pct_Var_LY_YTD": 18.44, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 294, "Account": "Associate Wages", "TY_Act_SM": 231222.0, "TY_Plan_SM": 248373.0, "LY_Act_SM": 229040.0, "Var_Plan_SM": -17151.0, "Index_Plan_SM": 93.09465950180548, "Pct_Var_LY_SM": 0.95, "TY_Act_YTD": 2832671.0, "TY_Plan_YTD": 2883913.0, "LY_Act_YTD": 2666412.0, "Var_Plan_YTD": -51242.0, "Index_Plan_YTD": 98.22316409686593, "Pct_Var_LY_YTD": 6.239999999999999, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 294, "Account": "Management Salaries", "TY_Act_SM": 323455.0, "TY_Plan_SM": 322553.0, "LY_Act_SM": 335174.0, "Var_Plan_SM": 902.0, "Index_Plan_SM": 100.27967536699605, "Pct_Var_LY_SM": -3.5000000000000004, "TY_Act_YTD": 3827171.0, "TY_Plan_YTD": 3858621.0, "LY_Act_YTD": 3887289.0, "Var_Plan_YTD": -31450.0, "Index_Plan_YTD": 99.1849391124305, "Pct_Var_LY_YTD": -1.55, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 294, "Account": "Operating Income", "TY_Act_SM": 610855.0, "TY_Plan_SM": 2125170.0, "LY_Act_SM": 405293.0, "Var_Plan_SM": -1514314.0, "Index_Plan_SM": 28.743840226771557, "Pct_Var_LY_SM": 50.72, "TY_Act_YTD": 5877003.0, "TY_Plan_YTD": 5179227.0, "LY_Act_YTD": 4164502.0, "Var_Plan_YTD": 697776.0, "Index_Plan_YTD": 113.47259557697056, "Pct_Var_LY_YTD": 41.120000000000005, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 300, "Account": "Scripts", "TY_Act_SM": 141963.0, "TY_Plan_SM": 134099.0, "LY_Act_SM": 132708.0, "Var_Plan_SM": 7864.0, "Index_Plan_SM": 105.86432411874809, "Pct_Var_LY_SM": 6.97, "TY_Act_YTD": 1616010.0, "TY_Plan_YTD": 1603498.0, "LY_Act_YTD": 1551232.0, "Var_Plan_YTD": 12512.0, "Index_Plan_YTD": 100.78029408206308, "Pct_Var_LY_YTD": 4.18, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 300, "Account": "Net Sales", "TY_Act_SM": 9173263.0, "TY_Plan_SM": 9179475.0, "LY_Act_SM": 8413318.0, "Var_Plan_SM": -6212.0, "Index_Plan_SM": 99.93233087912073, "Pct_Var_LY_SM": 9.030000000000001, "TY_Act_YTD": 116260998.0, "TY_Plan_YTD": 106359981.0, "LY_Act_YTD": 97200073.0, "Var_Plan_YTD": 9901016.0, "Index_Plan_YTD": 109.30896747100316, "Pct_Var_LY_YTD": 19.61, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 300, "Account": "Associate Wages", "TY_Act_SM": 259209.0, "TY_Plan_SM": 247738.0, "LY_Act_SM": 239934.0, "Var_Plan_SM": 11471.0, "Index_Plan_SM": 104.63010448074537, "Pct_Var_LY_SM": 8.03, "TY_Act_YTD": 3018823.0, "TY_Plan_YTD": 2934816.0, "LY_Act_YTD": 2712846.0, "Var_Plan_YTD": 84006.0, "Index_Plan_YTD": 102.86240851658914, "Pct_Var_LY_YTD": 11.28, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 300, "Account": "Management Salaries", "TY_Act_SM": 372098.0, "TY_Plan_SM": 341169.0, "LY_Act_SM": 354783.0, "Var_Plan_SM": 30929.0, "Index_Plan_SM": 109.06553566240534, "Pct_Var_LY_SM": 4.88, "TY_Act_YTD": 4233599.0, "TY_Plan_YTD": 4091882.0, "LY_Act_YTD": 4135846.0, "Var_Plan_YTD": 141717.0, "Index_Plan_YTD": 103.46337607189126, "Pct_Var_LY_YTD": 2.36, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 300, "Account": "Operating Income", "TY_Act_SM": 556900.0, "TY_Plan_SM": 413239.0, "LY_Act_SM": 207756.0, "Var_Plan_SM": 143661.0, "Index_Plan_SM": 134.7645399834648, "Pct_Var_LY_SM": 168.0, "TY_Act_YTD": 4536778.0, "TY_Plan_YTD": 3667729.0, "LY_Act_YTD": 3186577.0, "Var_Plan_YTD": 869049.0, "Index_Plan_YTD": 123.69447142246308, "Pct_Var_LY_YTD": 42.370000000000005, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 310, "Account": "Scripts", "TY_Act_SM": 164000.0, "TY_Plan_SM": 164353.0, "LY_Act_SM": 156187.0, "Var_Plan_SM": -353.0, "Index_Plan_SM": 99.78521840185455, "Pct_Var_LY_SM": 5.0, "TY_Act_YTD": 1894459.0, "TY_Plan_YTD": 1890230.0, "LY_Act_YTD": 1765737.0, "Var_Plan_YTD": 4229.0, "Index_Plan_YTD": 100.22372938742905, "Pct_Var_LY_YTD": 7.290000000000001, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 310, "Account": "Net Sales", "TY_Act_SM": 11901794.0, "TY_Plan_SM": 13914524.0, "LY_Act_SM": 11608261.0, "Var_Plan_SM": -2012730.0, "Index_Plan_SM": 85.53504129658755, "Pct_Var_LY_SM": 2.53, "TY_Act_YTD": 157978762.0, "TY_Plan_YTD": 147356578.0, "LY_Act_YTD": 128336727.0, "Var_Plan_YTD": 10622184.0, "Index_Plan_YTD": 107.20848988615717, "Pct_Var_LY_YTD": 23.1, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 310, "Account": "Associate Wages", "TY_Act_SM": 322841.0, "TY_Plan_SM": 333823.0, "LY_Act_SM": 300100.0, "Var_Plan_SM": -10982.0, "Index_Plan_SM": 96.71028345565703, "Pct_Var_LY_SM": 7.580000000000001, "TY_Act_YTD": 3724196.0, "TY_Plan_YTD": 3817857.0, "LY_Act_YTD": 3278817.0, "Var_Plan_YTD": -93661.0, "Index_Plan_YTD": 97.54676851437864, "Pct_Var_LY_YTD": 13.58, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 310, "Account": "Management Salaries", "TY_Act_SM": 423239.0, "TY_Plan_SM": 410889.0, "LY_Act_SM": 386779.0, "Var_Plan_SM": 12350.0, "Index_Plan_SM": 103.0056644470414, "Pct_Var_LY_SM": 9.43, "TY_Act_YTD": 4841281.0, "TY_Plan_YTD": 4810989.0, "LY_Act_YTD": 4532502.0, "Var_Plan_YTD": 30292.0, "Index_Plan_YTD": 100.62963745061289, "Pct_Var_LY_YTD": 6.81, "Dept": "D38 - Pharmacy"}, {"BU": "East", "Region No.": 4.0, "Market No.": 310, "Account": "Operating Income", "TY_Act_SM": 618679.0, "TY_Plan_SM": 523859.0, "LY_Act_SM": 267541.0, "Var_Plan_SM": 94820.0, "Index_Plan_SM": 118.1002980937929, "Pct_Var_LY_SM": 131.0, "TY_Act_YTD": 4516568.0, "TY_Plan_YTD": 3909034.0, "LY_Act_YTD": 3263891.0, "Var_Plan_YTD": 607534.0, "Index_Plan_YTD": 115.54180640079039, "Pct_Var_LY_YTD": 38.379999999999995, "Dept": "D38 - Pharmacy"}], "d40": [{"BU": "East", "Region No.": 4.0, "Market No.": 29, "Account": "Net Sales", "TY_Act_SM": 3167313.0, "TY_Plan_SM": 3244180.0, "LY_Act_SM": 2943749.0, "Var_Plan_SM": -76867.0, "Index_Plan_SM": 97.630607543078, "Pct_Var_LY_SM": 7.59, "TY_Act_YTD": 34935838.0, "TY_Plan_YTD": 35673162.0, "LY_Act_YTD": 34253287.0, "Var_Plan_YTD": -737324.0, "Index_Plan_YTD": 97.93311272007105, "Pct_Var_LY_YTD": 1.9900000000000002, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 29, "Account": "Operating Income", "TY_Act_SM": 1110614.0, "TY_Plan_SM": 1184112.0, "LY_Act_SM": 1066841.0, "Var_Plan_SM": -73498.0, "Index_Plan_SM": 93.79297984042603, "Pct_Var_LY_SM": 4.1000000000000005, "TY_Act_YTD": 12656809.0, "TY_Plan_YTD": 13017350.0, "LY_Act_YTD": 12397111.0, "Var_Plan_YTD": -360541.0, "Index_Plan_YTD": 97.23030591208857, "Pct_Var_LY_YTD": 2.09, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 35, "Account": "Net Sales", "TY_Act_SM": 4279865.0, "TY_Plan_SM": 4421783.0, "LY_Act_SM": 4279488.0, "Var_Plan_SM": -141917.0, "Index_Plan_SM": 96.79049778881148, "Pct_Var_LY_SM": 0.01, "TY_Act_YTD": 49015263.0, "TY_Plan_YTD": 48637839.0, "LY_Act_YTD": 47258778.0, "Var_Plan_YTD": 377424.0, "Index_Plan_YTD": 100.77598776477224, "Pct_Var_LY_YTD": 3.7199999999999998, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 35, "Account": "Operating Income", "TY_Act_SM": 1589772.0, "TY_Plan_SM": 1699823.0, "LY_Act_SM": 1639901.0, "Var_Plan_SM": -110051.0, "Index_Plan_SM": 93.52573080649574, "Pct_Var_LY_SM": -3.06, "TY_Act_YTD": 18999628.0, "TY_Plan_YTD": 18763530.0, "LY_Act_YTD": 18116273.0, "Var_Plan_YTD": 236097.0, "Index_Plan_YTD": 101.25827723569425, "Pct_Var_LY_YTD": 4.88, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 36, "Account": "Net Sales", "TY_Act_SM": 4252140.0, "TY_Plan_SM": 4255798.0, "LY_Act_SM": 4008397.0, "Var_Plan_SM": -3659.0, "Index_Plan_SM": 99.91403069917612, "Pct_Var_LY_SM": 6.08, "TY_Act_YTD": 47273456.0, "TY_Plan_YTD": 46780275.0, "LY_Act_YTD": 45390358.0, "Var_Plan_YTD": 493181.0, "Index_Plan_YTD": 101.05424938655003, "Pct_Var_LY_YTD": 4.15, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 36, "Account": "Operating Income", "TY_Act_SM": 1520012.0, "TY_Plan_SM": 1575888.0, "LY_Act_SM": 1475506.0, "Var_Plan_SM": -55875.0, "Index_Plan_SM": 96.45435945777888, "Pct_Var_LY_SM": 3.02, "TY_Act_YTD": 17568728.0, "TY_Plan_YTD": 17384676.0, "LY_Act_YTD": 16748706.0, "Var_Plan_YTD": 184052.0, "Index_Plan_YTD": 101.05870401042584, "Pct_Var_LY_YTD": 4.9, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 37, "Account": "Net Sales", "TY_Act_SM": 3820576.0, "TY_Plan_SM": 4271737.0, "LY_Act_SM": 3628558.0, "Var_Plan_SM": -451161.0, "Index_Plan_SM": 89.43846214938223, "Pct_Var_LY_SM": 5.29, "TY_Act_YTD": 44530972.0, "TY_Plan_YTD": 46509514.0, "LY_Act_YTD": 43508225.0, "Var_Plan_YTD": -1978541.0, "Index_Plan_YTD": 95.7459427676703, "Pct_Var_LY_YTD": 2.35, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 37, "Account": "Operating Income", "TY_Act_SM": 1442063.0, "TY_Plan_SM": 1674282.0, "LY_Act_SM": 1400098.0, "Var_Plan_SM": -232219.0, "Index_Plan_SM": 86.13025326288366, "Pct_Var_LY_SM": 3.0, "TY_Act_YTD": 17151037.0, "TY_Plan_YTD": 18130301.0, "LY_Act_YTD": 16786356.0, "Var_Plan_YTD": -979264.0, "Index_Plan_YTD": 94.59874342780627, "Pct_Var_LY_YTD": 2.17, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 38, "Account": "Net Sales", "TY_Act_SM": 3655440.0, "TY_Plan_SM": 3693104.0, "LY_Act_SM": 3690918.0, "Var_Plan_SM": -37664.0, "Index_Plan_SM": 98.98014431984934, "Pct_Var_LY_SM": -0.96, "TY_Act_YTD": 39905356.0, "TY_Plan_YTD": 40827222.0, "LY_Act_YTD": 39861622.0, "Var_Plan_YTD": -921866.0, "Index_Plan_YTD": 97.74203035234105, "Pct_Var_LY_YTD": 0.11, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 38, "Account": "Operating Income", "TY_Act_SM": 1374212.0, "TY_Plan_SM": 1411013.0, "LY_Act_SM": 1401264.0, "Var_Plan_SM": -36801.0, "Index_Plan_SM": 97.39189947988433, "Pct_Var_LY_SM": -1.9300000000000002, "TY_Act_YTD": 15203046.0, "TY_Plan_YTD": 15656305.0, "LY_Act_YTD": 15169141.0, "Var_Plan_YTD": -453259.0, "Index_Plan_YTD": 97.10493959210396, "Pct_Var_LY_YTD": 0.22, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 39, "Account": "Net Sales", "TY_Act_SM": 3423398.0, "TY_Plan_SM": 3367867.0, "LY_Act_SM": 3425849.0, "Var_Plan_SM": 55531.0, "Index_Plan_SM": 101.64886182063717, "Pct_Var_LY_SM": -0.06999999999999999, "TY_Act_YTD": 38000098.0, "TY_Plan_YTD": 37457058.0, "LY_Act_YTD": 36757399.0, "Var_Plan_YTD": 543040.0, "Index_Plan_YTD": 101.44976579793233, "Pct_Var_LY_YTD": 3.38, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 39, "Account": "Operating Income", "TY_Act_SM": 1260692.0, "TY_Plan_SM": 1287968.0, "LY_Act_SM": 1311763.0, "Var_Plan_SM": -27276.0, "Index_Plan_SM": 97.88226514579983, "Pct_Var_LY_SM": -3.8899999999999997, "TY_Act_YTD": 14503446.0, "TY_Plan_YTD": 14504746.0, "LY_Act_YTD": 14164898.0, "Var_Plan_YTD": -1300.0, "Index_Plan_YTD": 99.99103624430573, "Pct_Var_LY_YTD": 2.39, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 41, "Account": "Net Sales", "TY_Act_SM": 4026905.0, "TY_Plan_SM": 4153113.0, "LY_Act_SM": 3983306.0, "Var_Plan_SM": -126208.0, "Index_Plan_SM": 96.96112091928352, "Pct_Var_LY_SM": 1.09, "TY_Act_YTD": 44988303.0, "TY_Plan_YTD": 45407150.0, "LY_Act_YTD": 44190962.0, "Var_Plan_YTD": -418847.0, "Index_Plan_YTD": 99.07757458211701, "Pct_Var_LY_YTD": 1.7999999999999998, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 41, "Account": "Operating Income", "TY_Act_SM": 1478684.0, "TY_Plan_SM": 1582222.0, "LY_Act_SM": 1506781.0, "Var_Plan_SM": -103538.0, "Index_Plan_SM": 93.4561532577749, "Pct_Var_LY_SM": -1.8599999999999999, "TY_Act_YTD": 16899120.0, "TY_Plan_YTD": 17324749.0, "LY_Act_YTD": 16730188.0, "Var_Plan_YTD": -425629.0, "Index_Plan_YTD": 97.54323184629155, "Pct_Var_LY_YTD": 1.01, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 42, "Account": "Net Sales", "TY_Act_SM": 3663260.0, "TY_Plan_SM": 3805946.0, "LY_Act_SM": 3770402.0, "Var_Plan_SM": -142685.0, "Index_Plan_SM": 96.25099134364925, "Pct_Var_LY_SM": -2.8400000000000003, "TY_Act_YTD": 41733127.0, "TY_Plan_YTD": 41447363.0, "LY_Act_YTD": 40611763.0, "Var_Plan_YTD": 285763.0, "Index_Plan_YTD": 100.68946054999299, "Pct_Var_LY_YTD": 2.76, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 42, "Account": "Operating Income", "TY_Act_SM": 1369851.0, "TY_Plan_SM": 1457100.0, "LY_Act_SM": 1434283.0, "Var_Plan_SM": -87249.0, "Index_Plan_SM": 94.01214934753263, "Pct_Var_LY_SM": -4.49, "TY_Act_YTD": 15962290.0, "TY_Plan_YTD": 15952338.0, "LY_Act_YTD": 15516469.0, "Var_Plan_YTD": 9952.0, "Index_Plan_YTD": 100.06238496223834, "Pct_Var_LY_YTD": 2.87, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 294, "Account": "Net Sales", "TY_Act_SM": 3868177.0, "TY_Plan_SM": 4100569.0, "LY_Act_SM": 3646826.0, "Var_Plan_SM": -232392.0, "Index_Plan_SM": 94.33269810765673, "Pct_Var_LY_SM": 6.069999999999999, "TY_Act_YTD": 44732779.0, "TY_Plan_YTD": 43835931.0, "LY_Act_YTD": 42481653.0, "Var_Plan_YTD": 896848.0, "Index_Plan_YTD": 102.04591939404067, "Pct_Var_LY_YTD": 5.3, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 294, "Account": "Operating Income", "TY_Act_SM": 1440772.0, "TY_Plan_SM": 1862385.0, "LY_Act_SM": 1437590.0, "Var_Plan_SM": -421613.0, "Index_Plan_SM": 77.36166591191768, "Pct_Var_LY_SM": 0.22, "TY_Act_YTD": 17390997.0, "TY_Plan_YTD": 18054659.0, "LY_Act_YTD": 16662807.0, "Var_Plan_YTD": -663661.0, "Index_Plan_YTD": 96.32415493143418, "Pct_Var_LY_YTD": 4.37, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 300, "Account": "Net Sales", "TY_Act_SM": 3488923.0, "TY_Plan_SM": 3457980.0, "LY_Act_SM": 3229253.0, "Var_Plan_SM": 30942.0, "Index_Plan_SM": 100.89480407042323, "Pct_Var_LY_SM": 8.04, "TY_Act_YTD": 38355065.0, "TY_Plan_YTD": 38195486.0, "LY_Act_YTD": 36507879.0, "Var_Plan_YTD": 159579.0, "Index_Plan_YTD": 100.4177953144401, "Pct_Var_LY_YTD": 5.06, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 300, "Account": "Operating Income", "TY_Act_SM": 1311540.0, "TY_Plan_SM": 1338465.0, "LY_Act_SM": 1239334.0, "Var_Plan_SM": -26925.0, "Index_Plan_SM": 97.98840019002964, "Pct_Var_LY_SM": 5.83, "TY_Act_YTD": 14709400.0, "TY_Plan_YTD": 14793561.0, "LY_Act_YTD": 14019809.0, "Var_Plan_YTD": -84162.0, "Index_Plan_YTD": 99.4310917543777, "Pct_Var_LY_YTD": 4.92, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 310, "Account": "Net Sales", "TY_Act_SM": 3749370.0, "TY_Plan_SM": 3593335.0, "LY_Act_SM": 3610775.0, "Var_Plan_SM": 156035.0, "Index_Plan_SM": 104.34233927424978, "Pct_Var_LY_SM": 3.84, "TY_Act_YTD": 40309671.0, "TY_Plan_YTD": 40406810.0, "LY_Act_YTD": 39914813.0, "Var_Plan_YTD": -97139.0, "Index_Plan_YTD": 99.7595972535678, "Pct_Var_LY_YTD": 0.9900000000000001, "Dept": "D40 - OTC"}, {"BU": "East", "Region No.": 4.0, "Market No.": 310, "Account": "Operating Income", "TY_Act_SM": 1404224.0, "TY_Plan_SM": 1335940.0, "LY_Act_SM": 1334101.0, "Var_Plan_SM": 68284.0, "Index_Plan_SM": 105.11130768346115, "Pct_Var_LY_SM": 5.26, "TY_Act_YTD": 15120159.0, "TY_Plan_YTD": 15074722.0, "LY_Act_YTD": 14782589.0, "Var_Plan_YTD": 45437.0, "Index_Plan_YTD": 100.30140867166175, "Pct_Var_LY_YTD": 2.2800000000000002, "Dept": "D40 - OTC"}], "d49": [{"BU": "East", "Region No.": 4.0, "Market No.": 29, "Account": "Net Sales", "TY_Act_SM": 372413.0, "TY_Plan_SM": 298226.0, "LY_Act_SM": 319442.0, "Var_Plan_SM": 74186.0, "Index_Plan_SM": 124.87581412158298, "Pct_Var_LY_SM": 16.580000000000002, "TY_Act_YTD": 4193707.0, "TY_Plan_YTD": 3684403.0, "LY_Act_YTD": 3770404.0, "Var_Plan_YTD": 509305.0, "Index_Plan_YTD": 113.82326258744735, "Pct_Var_LY_YTD": 11.23, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 29, "Account": "Gross Profit", "TY_Act_SM": 242577.0, "TY_Plan_SM": 186365.0, "LY_Act_SM": 205435.0, "Var_Plan_SM": 56213.0, "Index_Plan_SM": 130.1626795788533, "Pct_Var_LY_SM": 18.08, "TY_Act_YTD": 2624107.0, "TY_Plan_YTD": 2310426.0, "LY_Act_YTD": 2337043.0, "Var_Plan_YTD": 313680.0, "Index_Plan_YTD": 113.57673046561474, "Pct_Var_LY_YTD": 12.280000000000001, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 29, "Account": "Associate Wages", "TY_Act_SM": 132025.0, "TY_Plan_SM": 118233.0, "LY_Act_SM": 130646.0, "Var_Plan_SM": 13792.0, "Index_Plan_SM": 111.66501723759805, "Pct_Var_LY_SM": 1.06, "TY_Act_YTD": 1569240.0, "TY_Plan_YTD": 1421316.0, "LY_Act_YTD": 1570513.0, "Var_Plan_YTD": 147924.0, "Index_Plan_YTD": 110.40750678842616, "Pct_Var_LY_YTD": -0.08, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 29, "Account": "Operating Income", "TY_Act_SM": 85772.0, "TY_Plan_SM": 48355.0, "LY_Act_SM": 59688.0, "Var_Plan_SM": 37417.0, "Index_Plan_SM": 177.37921450263516, "Pct_Var_LY_SM": 43.7, "TY_Act_YTD": 745422.0, "TY_Plan_YTD": 645816.0, "LY_Act_YTD": 460346.0, "Var_Plan_YTD": 99606.0, "Index_Plan_YTD": 115.42335315152323, "Pct_Var_LY_YTD": 61.92999999999999, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 29, "Account": "Warranty Income", "TY_Act_SM": 12714.0, "TY_Plan_SM": 11280.0, "LY_Act_SM": 11520.0, "Var_Plan_SM": 1434.0, "Index_Plan_SM": 112.70985020483029, "Pct_Var_LY_SM": 10.36, "TY_Act_YTD": 159890.0, "TY_Plan_YTD": 141840.0, "LY_Act_YTD": 149215.0, "Var_Plan_YTD": 18050.0, "Index_Plan_YTD": 112.7259162655622, "Pct_Var_LY_YTD": 7.1499999999999995, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 35, "Account": "Net Sales", "TY_Act_SM": 471179.0, "TY_Plan_SM": 494153.0, "LY_Act_SM": 477972.0, "Var_Plan_SM": -22974.0, "Index_Plan_SM": 95.35083884810385, "Pct_Var_LY_SM": -1.4200000000000002, "TY_Act_YTD": 5987645.0, "TY_Plan_YTD": 5522170.0, "LY_Act_YTD": 5500298.0, "Var_Plan_YTD": 465474.0, "Index_Plan_YTD": 108.42918902992953, "Pct_Var_LY_YTD": 8.86, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 35, "Account": "Gross Profit", "TY_Act_SM": 296548.0, "TY_Plan_SM": 304068.0, "LY_Act_SM": 304813.0, "Var_Plan_SM": -7520.0, "Index_Plan_SM": 97.52690962875576, "Pct_Var_LY_SM": -2.71, "TY_Act_YTD": 3631017.0, "TY_Plan_YTD": 3404422.0, "LY_Act_YTD": 3359505.0, "Var_Plan_YTD": 226595.0, "Index_Plan_YTD": 106.65589994320537, "Pct_Var_LY_YTD": 8.08, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 35, "Account": "Associate Wages", "TY_Act_SM": 172124.0, "TY_Plan_SM": 188686.0, "LY_Act_SM": 166580.0, "Var_Plan_SM": -16563.0, "Index_Plan_SM": 91.22201455260756, "Pct_Var_LY_SM": 3.3300000000000005, "TY_Act_YTD": 2119042.0, "TY_Plan_YTD": 2164799.0, "LY_Act_YTD": 2046562.0, "Var_Plan_YTD": -45757.0, "Index_Plan_YTD": 97.88629405600805, "Pct_Var_LY_YTD": 3.54, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 35, "Account": "Operating Income", "TY_Act_SM": 84683.0, "TY_Plan_SM": 71574.0, "LY_Act_SM": 108691.0, "Var_Plan_SM": 13110.0, "Index_Plan_SM": 118.31627371635119, "Pct_Var_LY_SM": -22.09, "TY_Act_YTD": 962336.0, "TY_Plan_YTD": 746093.0, "LY_Act_YTD": 866178.0, "Var_Plan_YTD": 216243.0, "Index_Plan_YTD": 128.98334757061227, "Pct_Var_LY_YTD": 11.1, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 35, "Account": "Warranty Income", "TY_Act_SM": 22850.0, "TY_Plan_SM": 21548.0, "LY_Act_SM": 22191.0, "Var_Plan_SM": 1302.0, "Index_Plan_SM": 106.04020803371755, "Pct_Var_LY_SM": 2.97, "TY_Act_YTD": 281106.0, "TY_Plan_YTD": 247752.0, "LY_Act_YTD": 253665.0, "Var_Plan_YTD": 33354.0, "Index_Plan_YTD": 113.46254194511675, "Pct_Var_LY_YTD": 10.82, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 36, "Account": "Net Sales", "TY_Act_SM": 650786.0, "TY_Plan_SM": 537999.0, "LY_Act_SM": 525787.0, "Var_Plan_SM": 112786.0, "Index_Plan_SM": 120.96400029576242, "Pct_Var_LY_SM": 23.77, "TY_Act_YTD": 7404775.0, "TY_Plan_YTD": 6805357.0, "LY_Act_YTD": 6558425.0, "Var_Plan_YTD": 599419.0, "Index_Plan_YTD": 108.8080391797345, "Pct_Var_LY_YTD": 12.9, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 36, "Account": "Gross Profit", "TY_Act_SM": 415291.0, "TY_Plan_SM": 334143.0, "LY_Act_SM": 334668.0, "Var_Plan_SM": 81148.0, "Index_Plan_SM": 124.28538991618284, "Pct_Var_LY_SM": 24.09, "TY_Act_YTD": 4585904.0, "TY_Plan_YTD": 4225416.0, "LY_Act_YTD": 4040444.0, "Var_Plan_YTD": 360488.0, "Index_Plan_YTD": 108.5314149095721, "Pct_Var_LY_YTD": 13.5, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 36, "Account": "Associate Wages", "TY_Act_SM": 200937.0, "TY_Plan_SM": 196190.0, "LY_Act_SM": 186799.0, "Var_Plan_SM": 4746.0, "Index_Plan_SM": 102.4192850825008, "Pct_Var_LY_SM": 7.57, "TY_Act_YTD": 2350804.0, "TY_Plan_YTD": 2382120.0, "LY_Act_YTD": 2189119.0, "Var_Plan_YTD": -31315.0, "Index_Plan_YTD": 98.68539900229621, "Pct_Var_LY_YTD": 7.39, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 36, "Account": "Operating Income", "TY_Act_SM": 195459.0, "TY_Plan_SM": 125766.0, "LY_Act_SM": 145149.0, "Var_Plan_SM": 69693.0, "Index_Plan_SM": 155.4152442786227, "Pct_Var_LY_SM": 34.660000000000004, "TY_Act_YTD": 1998766.0, "TY_Plan_YTD": 1649585.0, "LY_Act_YTD": 1681864.0, "Var_Plan_YTD": 349182.0, "Index_Plan_YTD": 121.16785033014727, "Pct_Var_LY_YTD": 18.84, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 36, "Account": "Warranty Income", "TY_Act_SM": 33426.0, "TY_Plan_SM": 24032.0, "LY_Act_SM": 24818.0, "Var_Plan_SM": 9395.0, "Index_Plan_SM": 139.09272904085157, "Pct_Var_LY_SM": 34.69, "TY_Act_YTD": 357393.0, "TY_Plan_YTD": 312847.0, "LY_Act_YTD": 307101.0, "Var_Plan_YTD": 44545.0, "Index_Plan_YTD": 114.2386251390215, "Pct_Var_LY_YTD": 16.38, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 37, "Account": "Net Sales", "TY_Act_SM": 470926.0, "TY_Plan_SM": 474607.0, "LY_Act_SM": 473609.0, "Var_Plan_SM": -3681.0, "Index_Plan_SM": 99.22444611548922, "Pct_Var_LY_SM": -0.5700000000000001, "TY_Act_YTD": 5777145.0, "TY_Plan_YTD": 5316683.0, "LY_Act_YTD": 5262197.0, "Var_Plan_YTD": 460461.0, "Index_Plan_YTD": 108.66068906406244, "Pct_Var_LY_YTD": 9.790000000000001, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 37, "Account": "Gross Profit", "TY_Act_SM": 315889.0, "TY_Plan_SM": 305054.0, "LY_Act_SM": 318204.0, "Var_Plan_SM": 10834.0, "Index_Plan_SM": 103.55166135427632, "Pct_Var_LY_SM": -0.73, "TY_Act_YTD": 3741136.0, "TY_Plan_YTD": 3417530.0, "LY_Act_YTD": 3349052.0, "Var_Plan_YTD": 323605.0, "Index_Plan_YTD": 109.46897799293664, "Pct_Var_LY_YTD": 11.709999999999999, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 37, "Account": "Associate Wages", "TY_Act_SM": 166111.0, "TY_Plan_SM": 158494.0, "LY_Act_SM": 156717.0, "Var_Plan_SM": 7617.0, "Index_Plan_SM": 104.80572602943181, "Pct_Var_LY_SM": 5.99, "TY_Act_YTD": 1960967.0, "TY_Plan_YTD": 1900636.0, "LY_Act_YTD": 1815565.0, "Var_Plan_YTD": 60331.0, "Index_Plan_YTD": 103.17426165149841, "Pct_Var_LY_YTD": 8.01, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 37, "Account": "Operating Income", "TY_Act_SM": 120868.0, "TY_Plan_SM": 120210.0, "LY_Act_SM": 142632.0, "Var_Plan_SM": 658.0, "Index_Plan_SM": 100.54752744167476, "Pct_Var_LY_SM": -15.260000000000002, "TY_Act_YTD": 1431796.0, "TY_Plan_YTD": 1209681.0, "LY_Act_YTD": 1257906.0, "Var_Plan_YTD": 222115.0, "Index_Plan_YTD": 118.36142453009116, "Pct_Var_LY_YTD": 13.819999999999999, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 37, "Account": "Warranty Income", "TY_Act_SM": 19729.0, "TY_Plan_SM": 17735.0, "LY_Act_SM": 18846.0, "Var_Plan_SM": 1994.0, "Index_Plan_SM": 111.24561806128428, "Pct_Var_LY_SM": 4.68, "TY_Act_YTD": 242316.0, "TY_Plan_YTD": 203820.0, "LY_Act_YTD": 206062.0, "Var_Plan_YTD": 38496.0, "Index_Plan_YTD": 118.88731772925026, "Pct_Var_LY_YTD": 17.59, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 38, "Account": "Net Sales", "TY_Act_SM": 307059.0, "TY_Plan_SM": 302420.0, "LY_Act_SM": 333733.0, "Var_Plan_SM": 4639.0, "Index_Plan_SM": 101.53410320386558, "Pct_Var_LY_SM": -7.99, "TY_Act_YTD": 3830016.0, "TY_Plan_YTD": 3508359.0, "LY_Act_YTD": 3877436.0, "Var_Plan_YTD": 321658.0, "Index_Plan_YTD": 109.16832563572135, "Pct_Var_LY_YTD": -1.22, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 38, "Account": "Gross Profit", "TY_Act_SM": 202164.0, "TY_Plan_SM": 191431.0, "LY_Act_SM": 221066.0, "Var_Plan_SM": 10733.0, "Index_Plan_SM": 105.60664844254832, "Pct_Var_LY_SM": -8.55, "TY_Act_YTD": 2444957.0, "TY_Plan_YTD": 2222959.0, "LY_Act_YTD": 2435194.0, "Var_Plan_YTD": 221998.0, "Index_Plan_YTD": 109.98660767119091, "Pct_Var_LY_YTD": 0.4, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 38, "Account": "Associate Wages", "TY_Act_SM": 91018.0, "TY_Plan_SM": 110183.0, "LY_Act_SM": 95082.0, "Var_Plan_SM": -19166.0, "Index_Plan_SM": 82.60566236598352, "Pct_Var_LY_SM": -4.2700000000000005, "TY_Act_YTD": 1158107.0, "TY_Plan_YTD": 1286880.0, "LY_Act_YTD": 1216795.0, "Var_Plan_YTD": -128773.0, "Index_Plan_YTD": 89.99341088503701, "Pct_Var_LY_YTD": -4.82, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 38, "Account": "Operating Income", "TY_Act_SM": 90558.0, "TY_Plan_SM": 57592.0, "LY_Act_SM": 109246.0, "Var_Plan_SM": 32965.0, "Index_Plan_SM": 157.2392640806443, "Pct_Var_LY_SM": -17.11, "TY_Act_YTD": 1018791.0, "TY_Plan_YTD": 674474.0, "LY_Act_YTD": 984589.0, "Var_Plan_YTD": 344317.0, "Index_Plan_YTD": 151.04969691873018, "Pct_Var_LY_YTD": 3.47, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 38, "Account": "Warranty Income", "TY_Act_SM": 14325.0, "TY_Plan_SM": 12522.0, "LY_Act_SM": 13831.0, "Var_Plan_SM": 1803.0, "Index_Plan_SM": 114.3973793616746, "Pct_Var_LY_SM": 3.5700000000000003, "TY_Act_YTD": 176085.0, "TY_Plan_YTD": 150611.0, "LY_Act_YTD": 169323.0, "Var_Plan_YTD": 25474.0, "Index_Plan_YTD": 116.91364908573235, "Pct_Var_LY_YTD": 3.9899999999999998, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 39, "Account": "Net Sales", "TY_Act_SM": 260814.0, "TY_Plan_SM": 292032.0, "LY_Act_SM": 301280.0, "Var_Plan_SM": -31218.0, "Index_Plan_SM": 89.3099506102308, "Pct_Var_LY_SM": -13.43, "TY_Act_YTD": 3712804.0, "TY_Plan_YTD": 3098797.0, "LY_Act_YTD": 3262885.0, "Var_Plan_YTD": 614008.0, "Index_Plan_YTD": 119.81438891771101, "Pct_Var_LY_YTD": 13.79, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 39, "Account": "Gross Profit", "TY_Act_SM": 172137.0, "TY_Plan_SM": 187541.0, "LY_Act_SM": 199366.0, "Var_Plan_SM": -15404.0, "Index_Plan_SM": 91.7862431986865, "Pct_Var_LY_SM": -13.66, "TY_Act_YTD": 2344418.0, "TY_Plan_YTD": 1986994.0, "LY_Act_YTD": 2073769.0, "Var_Plan_YTD": 357424.0, "Index_Plan_YTD": 117.98819293820483, "Pct_Var_LY_YTD": 13.05, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 39, "Account": "Associate Wages", "TY_Act_SM": 111455.0, "TY_Plan_SM": 117167.0, "LY_Act_SM": 103465.0, "Var_Plan_SM": -5712.0, "Index_Plan_SM": 95.12460471988209, "Pct_Var_LY_SM": 7.720000000000001, "TY_Act_YTD": 1313510.0, "TY_Plan_YTD": 1348309.0, "LY_Act_YTD": 1243306.0, "Var_Plan_YTD": -34800.0, "Index_Plan_YTD": 97.41901205337685, "Pct_Var_LY_YTD": 5.65, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 39, "Account": "Operating Income", "TY_Act_SM": 34624.0, "TY_Plan_SM": 42864.0, "LY_Act_SM": 65234.0, "Var_Plan_SM": -8240.0, "Index_Plan_SM": 80.77634713991796, "Pct_Var_LY_SM": -46.92, "TY_Act_YTD": 672037.0, "TY_Plan_YTD": 335076.0, "LY_Act_YTD": 455801.0, "Var_Plan_YTD": 336962.0, "Index_Plan_YTD": 200.56295068756586, "Pct_Var_LY_YTD": 47.44, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 39, "Account": "Warranty Income", "TY_Act_SM": 12320.0, "TY_Plan_SM": 13364.0, "LY_Act_SM": 14633.0, "Var_Plan_SM": -1044.0, "Index_Plan_SM": 92.18776072786426, "Pct_Var_LY_SM": -15.8, "TY_Act_YTD": 177385.0, "TY_Plan_YTD": 146532.0, "LY_Act_YTD": 156924.0, "Var_Plan_YTD": 30853.0, "Index_Plan_YTD": 121.05516596304346, "Pct_Var_LY_YTD": 13.04, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 41, "Account": "Net Sales", "TY_Act_SM": 474524.0, "TY_Plan_SM": 493061.0, "LY_Act_SM": 494343.0, "Var_Plan_SM": -18538.0, "Index_Plan_SM": 96.24027922691569, "Pct_Var_LY_SM": -4.01, "TY_Act_YTD": 5926245.0, "TY_Plan_YTD": 5414622.0, "LY_Act_YTD": 5552738.0, "Var_Plan_YTD": 511623.0, "Index_Plan_YTD": 109.4489147361193, "Pct_Var_LY_YTD": 6.7299999999999995, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 41, "Account": "Gross Profit", "TY_Act_SM": 311878.0, "TY_Plan_SM": 308042.0, "LY_Act_SM": 314030.0, "Var_Plan_SM": 3836.0, "Index_Plan_SM": 101.24521424480845, "Pct_Var_LY_SM": -0.69, "TY_Act_YTD": 3714434.0, "TY_Plan_YTD": 3384379.0, "LY_Act_YTD": 3444078.0, "Var_Plan_YTD": 330055.0, "Index_Plan_YTD": 109.7522917327257, "Pct_Var_LY_YTD": 7.85, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 41, "Account": "Associate Wages", "TY_Act_SM": 155190.0, "TY_Plan_SM": 154226.0, "LY_Act_SM": 141601.0, "Var_Plan_SM": 964.0, "Index_Plan_SM": 100.62529068566771, "Pct_Var_LY_SM": 9.6, "TY_Act_YTD": 1814952.0, "TY_Plan_YTD": 1727901.0, "LY_Act_YTD": 1672803.0, "Var_Plan_YTD": 87051.0, "Index_Plan_YTD": 105.03797419374249, "Pct_Var_LY_YTD": 8.5, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 41, "Account": "Operating Income", "TY_Act_SM": 115364.0, "TY_Plan_SM": 115468.0, "LY_Act_SM": 138391.0, "Var_Plan_SM": -104.0, "Index_Plan_SM": 99.90994920158077, "Pct_Var_LY_SM": -16.64, "TY_Act_YTD": 1296753.0, "TY_Plan_YTD": 1212731.0, "LY_Act_YTD": 1306005.0, "Var_Plan_YTD": 84022.0, "Index_Plan_YTD": 106.92837350213628, "Pct_Var_LY_YTD": -0.7100000000000001, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 41, "Account": "Warranty Income", "TY_Act_SM": 22538.0, "TY_Plan_SM": 22140.0, "LY_Act_SM": 24995.0, "Var_Plan_SM": 398.0, "Index_Plan_SM": 101.79732406847828, "Pct_Var_LY_SM": -9.83, "TY_Act_YTD": 284689.0, "TY_Plan_YTD": 248516.0, "LY_Act_YTD": 259955.0, "Var_Plan_YTD": 36173.0, "Index_Plan_YTD": 114.55540004592058, "Pct_Var_LY_YTD": 9.51, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 42, "Account": "Net Sales", "TY_Act_SM": 274135.0, "TY_Plan_SM": 311766.0, "LY_Act_SM": 309705.0, "Var_Plan_SM": -37631.0, "Index_Plan_SM": 87.92985366780557, "Pct_Var_LY_SM": -11.48, "TY_Act_YTD": 3562197.0, "TY_Plan_YTD": 3272812.0, "LY_Act_YTD": 3364179.0, "Var_Plan_YTD": 289385.0, "Index_Plan_YTD": 108.84209395596554, "Pct_Var_LY_YTD": 5.89, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 42, "Account": "Gross Profit", "TY_Act_SM": 161054.0, "TY_Plan_SM": 193734.0, "LY_Act_SM": 197601.0, "Var_Plan_SM": -32680.0, "Index_Plan_SM": 83.13128142065278, "Pct_Var_LY_SM": -18.5, "TY_Act_YTD": 2201370.0, "TY_Plan_YTD": 2034539.0, "LY_Act_YTD": 2069297.0, "Var_Plan_YTD": 166831.0, "Index_Plan_YTD": 108.19995236561648, "Pct_Var_LY_YTD": 6.38, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 42, "Account": "Associate Wages", "TY_Act_SM": 129878.0, "TY_Plan_SM": 136631.0, "LY_Act_SM": 129933.0, "Var_Plan_SM": -6752.0, "Index_Plan_SM": 95.05795585780092, "Pct_Var_LY_SM": -0.04, "TY_Act_YTD": 1493059.0, "TY_Plan_YTD": 1559802.0, "LY_Act_YTD": 1470673.0, "Var_Plan_YTD": -66743.0, "Index_Plan_YTD": 95.72104324810003, "Pct_Var_LY_YTD": 1.52, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 42, "Account": "Operating Income", "TY_Act_SM": -3697.0, "TY_Plan_SM": 23649.0, "LY_Act_SM": 32801.0, "Var_Plan_SM": -27347.0, "Index_Plan_SM": -15.634040919396753, "Pct_Var_LY_SM": -111.27, "TY_Act_YTD": 166811.0, "TY_Plan_YTD": 82538.0, "LY_Act_YTD": 231972.0, "Var_Plan_YTD": 84273.0, "Index_Plan_YTD": 202.10269118689706, "Pct_Var_LY_YTD": -28.09, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 42, "Account": "Warranty Income", "TY_Act_SM": 13525.0, "TY_Plan_SM": 13854.0, "LY_Act_SM": 14770.0, "Var_Plan_SM": -329.0, "Index_Plan_SM": 97.62467085508385, "Pct_Var_LY_SM": -8.43, "TY_Act_YTD": 167231.0, "TY_Plan_YTD": 149073.0, "LY_Act_YTD": 156059.0, "Var_Plan_YTD": 18157.0, "Index_Plan_YTD": 112.17997652700579, "Pct_Var_LY_YTD": 7.16, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 294, "Account": "Net Sales", "TY_Act_SM": 351052.0, "TY_Plan_SM": 414807.0, "LY_Act_SM": 404406.0, "Var_Plan_SM": -63755.0, "Index_Plan_SM": 84.63026845855197, "Pct_Var_LY_SM": -13.19, "TY_Act_YTD": 4860987.0, "TY_Plan_YTD": 4857897.0, "LY_Act_YTD": 4663954.0, "Var_Plan_YTD": 3090.0, "Index_Plan_YTD": 100.06359809329928, "Pct_Var_LY_YTD": 4.22, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 294, "Account": "Gross Profit", "TY_Act_SM": 232177.0, "TY_Plan_SM": 268868.0, "LY_Act_SM": 271527.0, "Var_Plan_SM": -36691.0, "Index_Plan_SM": 86.35357193492769, "Pct_Var_LY_SM": -14.49, "TY_Act_YTD": 3138365.0, "TY_Plan_YTD": 3149637.0, "LY_Act_YTD": 2994573.0, "Var_Plan_YTD": -11273.0, "Index_Plan_YTD": 99.64210067589592, "Pct_Var_LY_YTD": 4.8, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 294, "Account": "Associate Wages", "TY_Act_SM": 168686.0, "TY_Plan_SM": 181998.0, "LY_Act_SM": 164693.0, "Var_Plan_SM": -13312.0, "Index_Plan_SM": 92.68575572412384, "Pct_Var_LY_SM": 2.42, "TY_Act_YTD": 2019361.0, "TY_Plan_YTD": 2077544.0, "LY_Act_YTD": 1956358.0, "Var_Plan_YTD": -58183.0, "Index_Plan_YTD": 97.19944195641025, "Pct_Var_LY_YTD": 3.2199999999999998, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 294, "Account": "Operating Income", "TY_Act_SM": 29660.0, "TY_Plan_SM": 48048.0, "LY_Act_SM": 75536.0, "Var_Plan_SM": -18388.0, "Index_Plan_SM": 61.72937042604785, "Pct_Var_LY_SM": -60.73, "TY_Act_YTD": 704922.0, "TY_Plan_YTD": 671145.0, "LY_Act_YTD": 652270.0, "Var_Plan_YTD": 33777.0, "Index_Plan_YTD": 105.03267743248506, "Pct_Var_LY_YTD": 8.07, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 294, "Account": "Warranty Income", "TY_Act_SM": 15375.0, "TY_Plan_SM": 15816.0, "LY_Act_SM": 17480.0, "Var_Plan_SM": -441.0, "Index_Plan_SM": 97.21094680616991, "Pct_Var_LY_SM": -12.04, "TY_Act_YTD": 208806.0, "TY_Plan_YTD": 190757.0, "LY_Act_YTD": 187635.0, "Var_Plan_YTD": 18049.0, "Index_Plan_YTD": 109.46180792640938, "Pct_Var_LY_YTD": 11.28, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 300, "Account": "Net Sales", "TY_Act_SM": 189113.0, "TY_Plan_SM": 166991.0, "LY_Act_SM": 167900.0, "Var_Plan_SM": 22122.0, "Index_Plan_SM": 113.24745176707208, "Pct_Var_LY_SM": 12.629999999999999, "TY_Act_YTD": 2253713.0, "TY_Plan_YTD": 2125691.0, "LY_Act_YTD": 2099526.0, "Var_Plan_YTD": 128022.0, "Index_Plan_YTD": 106.02261358511029, "Pct_Var_LY_YTD": 7.340000000000001, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 300, "Account": "Gross Profit", "TY_Act_SM": 121965.0, "TY_Plan_SM": 105913.0, "LY_Act_SM": 108792.0, "Var_Plan_SM": 16052.0, "Index_Plan_SM": 115.15581599135973, "Pct_Var_LY_SM": 12.11, "TY_Act_YTD": 1448870.0, "TY_Plan_YTD": 1349276.0, "LY_Act_YTD": 1321240.0, "Var_Plan_YTD": 99594.0, "Index_Plan_YTD": 107.38127248909517, "Pct_Var_LY_YTD": 9.66, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 300, "Account": "Associate Wages", "TY_Act_SM": 92963.0, "TY_Plan_SM": 88526.0, "LY_Act_SM": 83727.0, "Var_Plan_SM": 4437.0, "Index_Plan_SM": 105.01171070238684, "Pct_Var_LY_SM": 11.03, "TY_Act_YTD": 1093756.0, "TY_Plan_YTD": 1089480.0, "LY_Act_YTD": 1045751.0, "Var_Plan_YTD": 4276.0, "Index_Plan_YTD": 100.39247266738862, "Pct_Var_LY_YTD": 4.590000000000001, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 300, "Account": "Operating Income", "TY_Act_SM": 9399.0, "TY_Plan_SM": 85.99, "LY_Act_SM": 10259.0, "Var_Plan_SM": 9313.0, "Index_Plan_SM": 10930.224444703015, "Pct_Var_LY_SM": -8.38, "TY_Act_YTD": 107833.0, "TY_Plan_YTD": 55999.0, "LY_Act_YTD": 75743.0, "Var_Plan_YTD": 51835.0, "Index_Plan_YTD": 192.56334270553302, "Pct_Var_LY_YTD": 42.370000000000005, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 300, "Account": "Warranty Income", "TY_Act_SM": 8940.0, "TY_Plan_SM": 6031.0, "LY_Act_SM": 5855.0, "Var_Plan_SM": 2909.0, "Index_Plan_SM": 148.23584422303026, "Pct_Var_LY_SM": 52.690000000000005, "TY_Act_YTD": 97325.0, "TY_Plan_YTD": 79049.0, "LY_Act_YTD": 78990.0, "Var_Plan_YTD": 18276.0, "Index_Plan_YTD": 123.11913618627327, "Pct_Var_LY_YTD": 23.21, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 310, "Account": "Net Sales", "TY_Act_SM": 311636.0, "TY_Plan_SM": 274496.0, "LY_Act_SM": 271219.0, "Var_Plan_SM": 37140.0, "Index_Plan_SM": 113.53028283790489, "Pct_Var_LY_SM": 14.899999999999999, "TY_Act_YTD": 3774076.0, "TY_Plan_YTD": 3577044.0, "LY_Act_YTD": 3524800.0, "Var_Plan_YTD": 197032.0, "Index_Plan_YTD": 105.50823854667557, "Pct_Var_LY_YTD": 7.07, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 310, "Account": "Gross Profit", "TY_Act_SM": 204883.0, "TY_Plan_SM": 176755.0, "LY_Act_SM": 175956.0, "Var_Plan_SM": 28128.0, "Index_Plan_SM": 115.91336543646892, "Pct_Var_LY_SM": 16.439999999999998, "TY_Act_YTD": 2418049.0, "TY_Plan_YTD": 2305378.0, "LY_Act_YTD": 2247481.0, "Var_Plan_YTD": 112671.0, "Index_Plan_YTD": 104.8872994190728, "Pct_Var_LY_YTD": 7.59, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 310, "Account": "Associate Wages", "TY_Act_SM": 136909.0, "TY_Plan_SM": 132930.0, "LY_Act_SM": 131198.0, "Var_Plan_SM": 3979.0, "Index_Plan_SM": 102.99331474659313, "Pct_Var_LY_SM": 4.35, "TY_Act_YTD": 1620512.0, "TY_Plan_YTD": 1637033.0, "LY_Act_YTD": 1582904.0, "Var_Plan_YTD": -16521.0, "Index_Plan_YTD": 98.99081934800613, "Pct_Var_LY_YTD": 2.3800000000000003, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 310, "Account": "Operating Income", "TY_Act_SM": 39968.0, "TY_Plan_SM": 12045.0, "LY_Act_SM": 18680.0, "Var_Plan_SM": 27923.0, "Index_Plan_SM": 331.8313750755518, "Pct_Var_LY_SM": 113.99999999999999, "TY_Act_YTD": 429010.0, "TY_Plan_YTD": 302638.0, "LY_Act_YTD": 311749.0, "Var_Plan_YTD": 126372.0, "Index_Plan_YTD": 141.75690305164727, "Pct_Var_LY_YTD": 37.61, "Dept": "D49 - Optical"}, {"BU": "East", "Region No.": 4.0, "Market No.": 310, "Account": "Warranty Income", "TY_Act_SM": 14408.0, "TY_Plan_SM": 11061.0, "LY_Act_SM": 12336.0, "Var_Plan_SM": 3346.0, "Index_Plan_SM": 130.25139811270606, "Pct_Var_LY_SM": 16.79, "TY_Act_YTD": 172783.0, "TY_Plan_YTD": 148437.0, "LY_Act_YTD": 149118.0, "Var_Plan_YTD": 24346.0, "Index_Plan_YTD": 116.40157577813738, "Pct_Var_LY_YTD": 15.870000000000001, "Dept": "D49 - Optical"}], "d38_totals": [{"Account": "Scripts", "Dept": "D38 - Pharmacy", "TY_Act_SM": 1608495.0, "TY_Plan_SM": 1614733.0, "LY_Act_SM": 1591967.0, "TY_Act_YTD": 18984073.0, "TY_Plan_YTD": 18898661.0, "LY_Act_YTD": 18400125.0, "Var_Plan_SM": -6238.0, "Index_Plan_SM": 99.61368226202103, "Pct_Var_LY_SM": 1.0382124755098567, "Var_Plan_YTD": 85412.0, "Index_Plan_YTD": 100.45194736283169, "Pct_Var_LY_YTD": 3.173608874939708}, {"Account": "Net Sales", "Dept": "D38 - Pharmacy", "TY_Act_SM": 96998957.0, "TY_Plan_SM": 107568251.0, "LY_Act_SM": 97563254.0, "TY_Act_YTD": 1316520528.0, "TY_Plan_YTD": 1267923510.0, "LY_Act_YTD": 1133995048.0, "Var_Plan_SM": -10569294.0, "Index_Plan_SM": 90.1743368496342, "Pct_Var_LY_SM": -0.5783909175477071, "Var_Plan_YTD": 48597018.0, "Index_Plan_YTD": 103.8328036050061, "Pct_Var_LY_YTD": 16.095791628183548}, {"Account": "Associate Wages", "Dept": "D38 - Pharmacy", "TY_Act_SM": 3040096.0, "TY_Plan_SM": 3153690.0, "LY_Act_SM": 2907533.0, "TY_Act_YTD": 35435404.0, "TY_Plan_YTD": 36522790.0, "LY_Act_YTD": 32749491.0, "Var_Plan_SM": -113594.0, "Index_Plan_SM": 96.39806068446804, "Pct_Var_LY_SM": 4.559294769827204, "Var_Plan_YTD": -1087386.0, "Index_Plan_YTD": 97.02271923913808, "Pct_Var_LY_YTD": 8.201388534557683}, {"Account": "Management Salaries", "Dept": "D38 - Pharmacy", "TY_Act_SM": 4380201.0, "TY_Plan_SM": 4328760.0, "LY_Act_SM": 4319150.0, "TY_Act_YTD": 51217788.0, "TY_Plan_YTD": 51194323.0, "LY_Act_YTD": 50406774.0, "Var_Plan_SM": 51441.0, "Index_Plan_SM": 101.18835417070939, "Pct_Var_LY_SM": 1.4134957109616475, "Var_Plan_YTD": 23465.0, "Index_Plan_YTD": 100.04583516027743, "Pct_Var_LY_YTD": 1.608938512907015}, {"Account": "Operating Income", "Dept": "D38 - Pharmacy", "TY_Act_SM": 4827152.0, "TY_Plan_SM": 6168590.0, "LY_Act_SM": 2027088.0, "TY_Act_YTD": 43044703.0, "TY_Plan_YTD": 36567470.0, "LY_Act_YTD": 30969705.0, "Var_Plan_SM": -1341438.0, "Index_Plan_SM": 78.25373383544701, "Pct_Var_LY_SM": 138.13233564601043, "Var_Plan_YTD": 6477233.0, "Index_Plan_YTD": 117.71310128920595, "Pct_Var_LY_YTD": 38.989709459615455}], "d40_totals": [{"Account": "Net Sales", "Dept": "D40 - OTC", "TY_Act_SM": 41395367.0, "TY_Plan_SM": 42365412.0, "LY_Act_SM": 40217521.0, "TY_Act_YTD": 463779928.0, "TY_Plan_YTD": 465177810.0, "LY_Act_YTD": 450736739.0, "Var_Plan_SM": -970045.0, "Index_Plan_SM": 97.71029017727952, "Pct_Var_LY_SM": 2.928688717536817, "Var_Plan_YTD": -1397882.0, "Index_Plan_YTD": 99.69949512424077, "Pct_Var_LY_YTD": 2.89374880533091}, {"Account": "Operating Income", "Dept": "D40 - OTC", "TY_Act_SM": 15302436.0, "TY_Plan_SM": 16409198.0, "LY_Act_SM": 15247462.0, "TY_Act_YTD": 176164660.0, "TY_Plan_YTD": 178656937.0, "LY_Act_YTD": 171094347.0, "Var_Plan_SM": -1106762.0, "Index_Plan_SM": 93.25523404617337, "Pct_Var_LY_SM": 0.3605452500881786, "Var_Plan_YTD": -2492277.0, "Index_Plan_YTD": 98.60499287525566, "Pct_Var_LY_YTD": 2.963460271425566}], "d49_totals": [{"Account": "Net Sales", "Dept": "D49 - Optical", "TY_Act_SM": 4133637.0, "TY_Plan_SM": 4060558.0, "LY_Act_SM": 4079396.0, "TY_Act_YTD": 51283310.0, "TY_Plan_YTD": 47183835.0, "LY_Act_YTD": 47436842.0, "Var_Plan_SM": 73079.0, "Index_Plan_SM": 101.79972801767639, "Pct_Var_LY_SM": 1.3296331123529073, "Var_Plan_YTD": 4099475.0, "Index_Plan_YTD": 108.68830394985909, "Pct_Var_LY_YTD": 8.108608916251212}, {"Account": "Gross Profit", "Dept": "D49 - Optical", "TY_Act_SM": 2676563.0, "TY_Plan_SM": 2561914.0, "LY_Act_SM": 2651458.0, "TY_Act_YTD": 32292627.0, "TY_Plan_YTD": 29790956.0, "LY_Act_YTD": 29671676.0, "Var_Plan_SM": 114649.0, "Index_Plan_SM": 104.47513070306029, "Pct_Var_LY_SM": 0.9468375512642478, "Var_Plan_YTD": 2501671.0, "Index_Plan_YTD": 108.3974176592386, "Pct_Var_LY_YTD": 8.833174775836728}, {"Account": "Associate Wages", "Dept": "D49 - Optical", "TY_Act_SM": 1557296.0, "TY_Plan_SM": 1583264.0, "LY_Act_SM": 1490441.0, "TY_Act_YTD": 18513310.0, "TY_Plan_YTD": 18595820.0, "LY_Act_YTD": 17810349.0, "Var_Plan_SM": -25968.0, "Index_Plan_SM": 98.35984396790428, "Pct_Var_LY_SM": 4.485585138895132, "Var_Plan_YTD": -82510.0, "Index_Plan_YTD": 99.55629813581763, "Pct_Var_LY_YTD": 3.9469243415724193}, {"Account": "Operating Income", "Dept": "D49 - Optical", "TY_Act_SM": 802658.0, "TY_Plan_SM": 665656.99, "LY_Act_SM": 906307.0, "TY_Act_YTD": 9534477.0, "TY_Plan_YTD": 7585776.0, "LY_Act_YTD": 8284423.0, "Var_Plan_SM": 137001.01, "Index_Plan_SM": 120.58132222122389, "Pct_Var_LY_SM": -11.436411723621246, "Var_Plan_YTD": 1948701.0, "Index_Plan_YTD": 125.68888140119086, "Pct_Var_LY_YTD": 15.08921019605107}, {"Account": "Warranty Income", "Dept": "D49 - Optical", "TY_Act_SM": 190150.0, "TY_Plan_SM": 169383.0, "LY_Act_SM": 181275.0, "TY_Act_YTD": 2325009.0, "TY_Plan_YTD": 2019234.0, "LY_Act_YTD": 2074047.0, "Var_Plan_SM": 20767.0, "Index_Plan_SM": 112.26038032151986, "Pct_Var_LY_SM": 4.895876430837126, "Var_Plan_YTD": 305775.0, "Index_Plan_YTD": 115.14311862815305, "Pct_Var_LY_YTD": 12.100111521098606}], "markets": [29, 35, 36, 37, 38, 39, 41, 42, 294, 300, 310], "imz": [{"Market": 294, "Market_Director": "KEITH HUNT", "Flu_JAN": 294, "Flu_YTD": 6745, "Flu_Growth": 17.7754496245853, "Flu_Index": 113.76286051610727, "Expanded_JAN": 307, "Expanded_YTD": 6039, "Expanded_Growth": 15.09433962264151, "Expanded_Index": 103.70942812983, "COVID_JAN": 98, "COVID_YTD": 3514, "COVID_Growth": -3.3553355335533555, "COVID_Index": 99.80119284294234, "Total_JAN": 699, "Total_YTD": 16298, "Total_Growth": 11.553730321697467, "Total_Index": 106.71118968113664}, {"Market": 39, "Market_Director": "HUSAM MOHAMMAD", "Flu_JAN": 309, "Flu_YTD": 6013, "Flu_Growth": 10.981912144702841, "Flu_Index": 112.20376935995522, "Expanded_JAN": 296, "Expanded_YTD": 7064, "Expanded_Growth": 3.1240875912408756, "Expanded_Index": 110.94707083398777, "COVID_JAN": 82, "COVID_YTD": 2331, "COVID_Growth": -15.359477124183007, "COVID_Index": 85.38461538461539, "Total_JAN": 687, "Total_YTD": 15408, "Total_Growth": 2.5695646385301556, "Total_Index": 106.58550083010513}, {"Market": 310, "Market_Director": "SIDNEY ODOM", "Flu_JAN": 338, "Flu_YTD": 6159, "Flu_Growth": 9.844836811128946, "Flu_Index": 103.6170928667564, "Expanded_JAN": 330, "Expanded_YTD": 6433, "Expanded_Growth": 0.8307210031347964, "Expanded_Index": 98.60515021459227, "COVID_JAN": 105, "COVID_YTD": 2731, "COVID_Growth": -21.522988505747126, "COVID_Index": 73.8108108108108, "Total_JAN": 773, "Total_YTD": 15323, "Total_Growth": -0.93101441779272, "Total_Index": 94.77362691736764}, {"Market": 35, "Market_Director": "JAMES HAWKINS", "Flu_JAN": 240, "Flu_YTD": 6255, "Flu_Growth": 3.047775947281713, "Flu_Index": 100.96852300242132, "Expanded_JAN": 317, "Expanded_YTD": 7572, "Expanded_Growth": 5.99104143337066, "Expanded_Index": 106.67793744716822, "COVID_JAN": 78, "COVID_YTD": 2277, "COVID_Growth": -21.59090909090909, "COVID_Index": 70.6046511627907, "Total_JAN": 635, "Total_YTD": 16104, "Total_Growth": -0.08685941183769699, "Total_Index": 97.49364329822012}, {"Market": 29, "Market_Director": "CAMRON BOYD", "Flu_JAN": 535, "Flu_YTD": 8617, "Flu_Growth": 7.296725189889179, "Flu_Index": 99.02321305447023, "Expanded_JAN": 450, "Expanded_YTD": 6888, "Expanded_Growth": 7.877838684416602, "Expanded_Index": 105.80645161290323, "COVID_JAN": 121, "COVID_YTD": 3471, "COVID_Growth": -30.593881223755247, "COVID_Index": 69.99395039322444, "Total_JAN": 1106, "Total_YTD": 18976, "Total_Growth": -2.2712056445382913, "Total_Index": 94.07565316543553}, {"Market": 300, "Market_Director": "JULIE EVANS", "Flu_JAN": 351, "Flu_YTD": 7225, "Flu_Growth": 2.949558278711884, "Flu_Index": 98.17910042125288, "Expanded_JAN": 338, "Expanded_YTD": 7553, "Expanded_Growth": 19.283006948831332, "Expanded_Index": 118.015625, "COVID_JAN": 168, "COVID_YTD": 4070, "COVID_Growth": -11.425462459194776, "COVID_Index": 88.51674641148325, "Total_JAN": 857, "Total_YTD": 18848, "Total_Growth": 5.032042351629981, "Total_Index": 102.67472898621779}, {"Market": 36, "Market_Director": "CHERYL BOSSE", "Flu_JAN": 672, "Flu_YTD": 9002, "Flu_Growth": 2.727376469245692, "Flu_Index": 94.82776782892658, "Expanded_JAN": 779, "Expanded_YTD": 11372, "Expanded_Growth": 21.834154703235484, "Expanded_Index": 123.20693391115927, "COVID_JAN": 208, "COVID_YTD": 4596, "COVID_Growth": -27.370417193426043, "COVID_Index": 74.90221642764016, "Total_JAN": 1659, "Total_YTD": 24970, "Total_Growth": 2.231320368474923, "Total_Index": 100.44651836357055}, {"Market": 37, "Market_Director": "CORINE ROLLINS", "Flu_JAN": 451, "Flu_YTD": 8297, "Flu_Growth": -0.16845144988569366, "Flu_Index": 94.17707150964813, "Expanded_JAN": 386, "Expanded_YTD": 6743, "Expanded_Growth": 1.811867733655443, "Expanded_Index": 101.0944527736132, "COVID_JAN": 116, "COVID_YTD": 3270, "COVID_Growth": -36.689254598257506, "COVID_Index": 64.52249408050513, "Total_JAN": 953, "Total_YTD": 18310, "Total_Growth": -8.90094034529081, "Total_Index": 89.10842904418922}, {"Market": 41, "Market_Director": "KYMM STEFERO", "Flu_JAN": 427, "Flu_YTD": 7027, "Flu_Growth": -3.448749656499038, "Flu_Index": 90.61250805931657, "Expanded_JAN": 548, "Expanded_YTD": 8641, "Expanded_Growth": 0.383364312267658, "Expanded_Index": 102.99165673420738, "COVID_JAN": 147, "COVID_YTD": 2777, "COVID_Growth": -36.39486944571691, "COVID_Index": 63.416305092486866, "Total_JAN": 1122, "Total_YTD": 18445, "Total_Growth": -8.922575548094015, "Total_Index": 89.87039563437926}, {"Market": 42, "Market_Director": "KRISTIN DUKES", "Flu_JAN": 369, "Flu_YTD": 6570, "Flu_Growth": -5.5627425614489, "Flu_Index": 89.33913516453632, "Expanded_JAN": 406, "Expanded_YTD": 7265, "Expanded_Growth": -11.70393777345649, "Expanded_Index": 89.14110429447852, "COVID_JAN": 105, "COVID_YTD": 2938, "COVID_Growth": -28.42874543239951, "COVID_Index": 71.34531325886353, "Total_JAN": 880, "Total_YTD": 16773, "Total_Growth": -13.048211508553656, "Total_Index": 85.48058301906025}, {"Market": 38, "Market_Director": "MAHMOUD YOUNIS", "Flu_JAN": 425, "Flu_YTD": 7529, "Flu_Growth": -5.09265095172066, "Flu_Index": 87.44483159117306, "Expanded_JAN": 360, "Expanded_YTD": 8873, "Expanded_Growth": 5.593240509341902, "Expanded_Index": 104.22882650064606, "COVID_JAN": 115, "COVID_YTD": 3103, "COVID_Growth": -39.10910518053375, "COVID_Index": 58.791208791208796, "Total_JAN": 900, "Total_YTD": 19505, "Total_Growth": -8.991228070175438, "Total_Index": 87.07200571403062}], "imz_totals": {"Flu_JAN": "4411", "Flu_YTD": "79439", "Flu_Target": "81510", "Expanded_JAN": "4517", "Expanded_YTD": "84443", "Expanded_Target": "79675", "COVID_JAN": "1343", "COVID_YTD": "35078", "COVID_Target": "47712", "Total_JAN": "10271", "Total_YTD": "198960", "Total_Target": "208897", "Flu_Index": 97.45920745920746, "Expanded_Index": 105.98431126451209, "COVID_Index": 73.52028839704896, "Total_Index": 95.24311024093214}};
+
+const C = {blue:'#0053e2',spark:'#ffc220',green:'#2a8703',red:'#ea1100',gray:'#9ca3af'};
+const DEPTS = ['D38 - Pharmacy', 'D40 - OTC', 'D49 - Optical'];
+const DS = {'D38 - Pharmacy': 'D38 Pharmacy', 'D40 - OTC': 'D40 OTC', 'D49 - Optical': 'D49 Optical'};
+let curTab = 'overview';
+const _ch = {};
+
+function fmt(v, type='num') {
+    if (v == null || isNaN(v)) return '—';
+    if (type === 'pct') return (v >= 0 ? '+' : '') + v.toFixed(1) + '%';
+    if (type === 'idx') return v.toFixed(1) + '%';
+    if (type === 'money') {
+        const abs = Math.abs(v);
+        if (abs >= 1e6) return (v < 0 ? '-' : '') + '$' + (abs/1e6).toFixed(2) + 'M';
+        if (abs >= 1e3) return (v < 0 ? '-' : '') + '$' + (abs/1e3).toFixed(1) + 'K';
+        return '$' + v.toFixed(0);
+    }
+    return v.toLocaleString();
+}
+
+function pill(idx) {
+    if (idx == null || isNaN(idx)) return '<span class="idx-pill idx-warn">—</span>';
+    const cls = idx >= 100 ? 'idx-good' : idx >= 95 ? 'idx-warn' : 'idx-bad';
+    return `<span class="idx-pill ${cls}">${idx.toFixed(1)}%</span>`;
+}
+
+function cc(v) {
+    if (v == null || isNaN(v)) return 'metric-neutral';
+    return v > 0 ? 'metric-positive' : v < 0 ? 'metric-negative' : 'metric-neutral';
+}
+
+function getTotal(dept, account) {
+    const totals = DATA[dept + '_totals'];
+    return totals.find(t => t.Account === account) || {};
+}
+
+function mk(id, cfg) {
+    if (_ch[id]) _ch[id].destroy();
+    const ctx = document.getElementById(id); if (!ctx) return;
+    _ch[id] = new Chart(ctx, cfg);
+}
+
+function setTP(bullets) {
+    const el = document.getElementById('talkingPoints');
+    let h = `<div class="tp-header">&#128172; Region 4 Talking Points</div>`;
+    let curSec = null;
+    bullets.forEach(b => {
+        if (b.section && b.section !== curSec) {
+            curSec = b.section;
+            h += `<div class="tp-section">${curSec}</div>`;
+        }
+        if (!b.text) return;
+        const cls = b.type === 'caution' ? 'tp-bullet caution' : b.type === 'highlight' ? 'tp-bullet highlight' : 'tp-bullet';
+        h += `<div class="${cls}">${b.text}</div>`;
+    });
+    el.innerHTML = h;
+}
+
+function switchTab(tab) {
+    curTab = tab;
+    document.querySelectorAll('[id^="tab-"]').forEach(el => el.classList.add('hidden'));
+    document.querySelectorAll('#tabNav button').forEach(btn => {
+        btn.classList.remove('tab-active');
+        btn.classList.add('tab-inactive');
+    });
+    document.getElementById('tab-' + tab).classList.remove('hidden');
+    document.querySelector(`#tabNav button[data-tab="${tab}"]`).classList.remove('tab-inactive');
+    document.querySelector(`#tabNav button[data-tab="${tab}"]`).classList.add('tab-active');
+    renderCurrentTab();
+}
+
+function renderCurrentTab() {
+    if (curTab === 'overview') renderOverview();
+    else if (['d38', 'd40', 'd49'].includes(curTab)) renderDeptTab(curTab);
+}
+
+// ================================================================
+// OVERVIEW TAB
+// ================================================================
+function renderOverview() {
+    const el = document.getElementById('tab-overview');
+    
+    const d38_sales = getTotal('d38', 'Net Sales');
+    const d38_oi = getTotal('d38', 'Operating Income');
+    const d38_scripts = getTotal('d38', 'Scripts');
+    const d40_sales = getTotal('d40', 'Net Sales');
+    const d40_oi = getTotal('d40', 'Operating Income');
+    const d49_sales = getTotal('d49', 'Net Sales');
+    const d49_oi = getTotal('d49', 'Operating Income');
+    const d49_gp = getTotal('d49', 'Gross Profit');
+    
+    // Executive Summary KPI Cards with colored headers
+    let html = `
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+        <!-- D38 Pharmacy Card -->
+        <div class="card dept-d38 overflow-hidden">
+            <div class="dept-header-d38 px-4 py-2 text-sm font-semibold">D38 Pharmacy</div>
+            <div class="p-4">
+                <div class="grid grid-cols-2 gap-x-4 gap-y-2">
+                    <div class="text-center border-b pb-2 mb-1 col-span-2 grid grid-cols-2">
+                        <div class="text-xs font-bold walmart-blue">JANUARY</div>
+                        <div class="text-xs font-bold text-gray-500">YTD</div>
+                    </div>
+                    <div><div class="text-xs text-gray-400">Sales Index to Plan</div><div class="text-xl font-bold">${pill(d38_sales.Index_Plan_SM)}</div><div class="text-xs ${cc(d38_sales.Pct_Var_LY_SM)} font-semibold">${fmt(d38_sales.Pct_Var_LY_SM, 'pct')} YoY</div><div class="text-xs text-gray-400 mt-1">${fmt(d38_sales.TY_Act_SM, 'money')}</div></div>
+                    <div><div class="text-xs text-gray-400">Sales Index to Plan</div><div class="text-xl font-bold">${pill(d38_sales.Index_Plan_YTD)}</div><div class="text-xs ${cc(d38_sales.Pct_Var_LY_YTD)} font-semibold">${fmt(d38_sales.Pct_Var_LY_YTD, 'pct')} YoY</div><div class="text-xs text-gray-400 mt-1">${fmt(d38_sales.TY_Act_YTD, 'money')}</div></div>
+                    <div class="border-t pt-2"><div class="text-xs text-gray-400">Operating Income Idx</div><div class="text-xl font-bold">${pill(d38_oi.Index_Plan_SM)}</div><div class="text-xs ${cc(d38_oi.Pct_Var_LY_SM)} font-semibold">${fmt(d38_oi.Pct_Var_LY_SM, 'pct')} YoY</div></div>
+                    <div class="border-t pt-2"><div class="text-xs text-gray-400">Operating Income Idx</div><div class="text-xl font-bold">${pill(d38_oi.Index_Plan_YTD)}</div><div class="text-xs ${cc(d38_oi.Pct_Var_LY_YTD)} font-semibold">${fmt(d38_oi.Pct_Var_LY_YTD, 'pct')} YoY</div></div>
+                    <div class="border-t pt-2"><div class="text-xs text-gray-400">Scripts to Plan</div><div class="text-xl font-bold">${pill(d38_scripts.Index_Plan_SM)}</div><div class="text-xs ${cc(d38_scripts.Pct_Var_LY_SM)} font-semibold">${fmt(d38_scripts.Pct_Var_LY_SM, 'pct')} YoY</div></div>
+                    <div class="border-t pt-2"><div class="text-xs text-gray-400">Scripts to Plan</div><div class="text-xl font-bold">${pill(d38_scripts.Index_Plan_YTD)}</div><div class="text-xs ${cc(d38_scripts.Pct_Var_LY_YTD)} font-semibold">${fmt(d38_scripts.Pct_Var_LY_YTD, 'pct')} YoY</div></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- D40 OTC Card -->
+        <div class="card dept-d40 overflow-hidden">
+            <div class="dept-header-d40 px-4 py-2 text-sm font-semibold">D40 OTC</div>
+            <div class="p-4">
+                <div class="grid grid-cols-2 gap-x-4 gap-y-2">
+                    <div class="text-center border-b pb-2 mb-1 col-span-2 grid grid-cols-2">
+                        <div class="text-xs font-bold walmart-blue">JANUARY</div>
+                        <div class="text-xs font-bold text-gray-500">YTD</div>
+                    </div>
+                    <div><div class="text-xs text-gray-400">Sales Index to Plan</div><div class="text-xl font-bold">${pill(d40_sales.Index_Plan_SM)}</div><div class="text-xs ${cc(d40_sales.Pct_Var_LY_SM)} font-semibold">${fmt(d40_sales.Pct_Var_LY_SM, 'pct')} YoY</div><div class="text-xs text-gray-400 mt-1">${fmt(d40_sales.TY_Act_SM, 'money')}</div></div>
+                    <div><div class="text-xs text-gray-400">Sales Index to Plan</div><div class="text-xl font-bold">${pill(d40_sales.Index_Plan_YTD)}</div><div class="text-xs ${cc(d40_sales.Pct_Var_LY_YTD)} font-semibold">${fmt(d40_sales.Pct_Var_LY_YTD, 'pct')} YoY</div><div class="text-xs text-gray-400 mt-1">${fmt(d40_sales.TY_Act_YTD, 'money')}</div></div>
+                    <div class="border-t pt-2"><div class="text-xs text-gray-400">Operating Income Idx</div><div class="text-xl font-bold">${pill(d40_oi.Index_Plan_SM)}</div><div class="text-xs ${cc(d40_oi.Pct_Var_LY_SM)} font-semibold">${fmt(d40_oi.Pct_Var_LY_SM, 'pct')} YoY</div></div>
+                    <div class="border-t pt-2"><div class="text-xs text-gray-400">Operating Income Idx</div><div class="text-xl font-bold">${pill(d40_oi.Index_Plan_YTD)}</div><div class="text-xs ${cc(d40_oi.Pct_Var_LY_YTD)} font-semibold">${fmt(d40_oi.Pct_Var_LY_YTD, 'pct')} YoY</div></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- D49 Optical Card -->
+        <div class="card dept-d49 overflow-hidden">
+            <div class="dept-header-d49 px-4 py-2 text-sm font-semibold">D49 Optical</div>
+            <div class="p-4">
+                <div class="grid grid-cols-2 gap-x-4 gap-y-2">
+                    <div class="text-center border-b pb-2 mb-1 col-span-2 grid grid-cols-2">
+                        <div class="text-xs font-bold walmart-blue">JANUARY</div>
+                        <div class="text-xs font-bold text-gray-500">YTD</div>
+                    </div>
+                    <div><div class="text-xs text-gray-400">Sales Index to Plan</div><div class="text-xl font-bold">${pill(d49_sales.Index_Plan_SM)}</div><div class="text-xs ${cc(d49_sales.Pct_Var_LY_SM)} font-semibold">${fmt(d49_sales.Pct_Var_LY_SM, 'pct')} YoY</div><div class="text-xs text-gray-400 mt-1">${fmt(d49_sales.TY_Act_SM, 'money')}</div></div>
+                    <div><div class="text-xs text-gray-400">Sales Index to Plan</div><div class="text-xl font-bold">${pill(d49_sales.Index_Plan_YTD)}</div><div class="text-xs ${cc(d49_sales.Pct_Var_LY_YTD)} font-semibold">${fmt(d49_sales.Pct_Var_LY_YTD, 'pct')} YoY</div><div class="text-xs text-gray-400 mt-1">${fmt(d49_sales.TY_Act_YTD, 'money')}</div></div>
+                    <div class="border-t pt-2"><div class="text-xs text-gray-400">Operating Income Idx</div><div class="text-xl font-bold">${pill(d49_oi.Index_Plan_SM)}</div><div class="text-xs ${cc(d49_oi.Pct_Var_LY_SM)} font-semibold">${fmt(d49_oi.Pct_Var_LY_SM, 'pct')} YoY</div></div>
+                    <div class="border-t pt-2"><div class="text-xs text-gray-400">Operating Income Idx</div><div class="text-xl font-bold">${pill(d49_oi.Index_Plan_YTD)}</div><div class="text-xs ${cc(d49_oi.Pct_Var_LY_YTD)} font-semibold">${fmt(d49_oi.Pct_Var_LY_YTD, 'pct')} YoY</div></div>
+                    <div class="border-t pt-2"><div class="text-xs text-gray-400">Gross Profit Idx</div><div class="text-xl font-bold">${pill(d49_gp.Index_Plan_SM)}</div><div class="text-xs ${cc(d49_gp.Pct_Var_LY_SM)} font-semibold">${fmt(d49_gp.Pct_Var_LY_SM, 'pct')} YoY</div></div>
+                    <div class="border-t pt-2"><div class="text-xs text-gray-400">Gross Profit Idx</div><div class="text-xl font-bold">${pill(d49_gp.Index_Plan_YTD)}</div><div class="text-xs ${cc(d49_gp.Pct_Var_LY_YTD)} font-semibold">${fmt(d49_gp.Pct_Var_LY_YTD, 'pct')} YoY</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Charts -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+        <div class="card p-4"><div class="section-title">January — Sales Index to Plan</div><div class="chart-container" style="height:250px;"><canvas id="chJanIdxNS"></canvas></div></div>
+        <div class="card p-4"><div class="section-title">YTD — Sales Index to Plan</div><div class="chart-container" style="height:250px;"><canvas id="chYtdIdxNS"></canvas></div></div>
+        <div class="card p-4"><div class="section-title">January — YoY Growth %</div><div class="chart-container" style="height:250px;"><canvas id="chJanYoY"></canvas></div></div>
+        <div class="card p-4"><div class="section-title">YTD — YoY Growth %</div><div class="chart-container" style="height:250px;"><canvas id="chYtdYoY"></canvas></div></div>
+        <div class="card p-4"><div class="section-title">January — D38 Scripts Index by Market</div><div class="chart-container" style="height:300px;"><canvas id="chJanScIdx"></canvas></div></div>
+        <div class="card p-4"><div class="section-title">YTD — D38 Scripts Index by Market</div><div class="chart-container" style="height:300px;"><canvas id="chYtdScIdx"></canvas></div></div>
+    </div>
+    
+    <!-- Market Comparison Table -->
+    <div class="card p-4 mb-5">
+        <div class="section-title">Market Comparison</div>
+        <div class="section-subtitle">All markets in Region 4 - sorted by January D38 Sales Index (lowest first)</div>
+        <div class="scroll-box">
+            <table class="w-full min-w-[1200px]">
+                <thead>
+                    <tr>
+                        <th rowspan="2">Market</th>
+                        <th colspan="3" class="text-center text-xs border-l" style="background:#0053e2;color:#fff">D38 Pharmacy</th>
+                        <th colspan="3" class="text-center text-xs border-l" style="background:#ffc220;color:#1f2937">D40 OTC</th>
+                        <th colspan="3" class="text-center text-xs border-l" style="background:#2a8703;color:#fff">D49 Optical</th>
+                    </tr>
+                    <tr>
+                        <th class="border-l">Jan Idx</th><th>Jan YoY</th><th>YTD Idx</th>
+                        <th class="border-l">Jan Idx</th><th>Jan YoY</th><th>YTD Idx</th>
+                        <th class="border-l">Jan Idx</th><th>Jan YoY</th><th>YTD Idx</th>
+                    </tr>
+                </thead>
+                <tbody>
+    `;
+    
+    // Build market comparison table
+    const markets = DATA.markets;
+    const d38Sales = DATA.d38.filter(r => r.Account === 'Net Sales');
+    const d40Sales = DATA.d40.filter(r => r.Account === 'Net Sales');
+    const d49Sales = DATA.d49.filter(r => r.Account === 'Net Sales');
+    
+    // Sort by D38 January index (lowest first to highlight soft spots)
+    const sortedMkts = [...markets].sort((a, b) => {
+        const aRow = d38Sales.find(r => r['Market No.'] === a);
+        const bRow = d38Sales.find(r => r['Market No.'] === b);
+        return (aRow?.Index_Plan_SM || 0) - (bRow?.Index_Plan_SM || 0);
+    });
+    
+    sortedMkts.forEach(mkt => {
+        const d38r = d38Sales.find(r => r['Market No.'] === mkt) || {};
+        const d40r = d40Sales.find(r => r['Market No.'] === mkt) || {};
+        const d49r = d49Sales.find(r => r['Market No.'] === mkt) || {};
+        html += `<tr>
+            <td class="font-medium">Market ${mkt}</td>
+            <td class="border-l">${pill(d38r.Index_Plan_SM||0)}</td>
+            <td class="${cc(d38r.Pct_Var_LY_SM||0)} font-semibold">${fmt(d38r.Pct_Var_LY_SM||0,'pct')}</td>
+            <td>${pill(d38r.Index_Plan_YTD||0)}</td>
+            <td class="border-l">${pill(d40r.Index_Plan_SM||0)}</td>
+            <td class="${cc(d40r.Pct_Var_LY_SM||0)} font-semibold">${fmt(d40r.Pct_Var_LY_SM||0,'pct')}</td>
+            <td>${pill(d40r.Index_Plan_YTD||0)}</td>
+            <td class="border-l">${pill(d49r.Index_Plan_SM||0)}</td>
+            <td class="${cc(d49r.Pct_Var_LY_SM||0)} font-semibold">${fmt(d49r.Pct_Var_LY_SM||0,'pct')}</td>
+            <td>${pill(d49r.Index_Plan_YTD||0)}</td>
+        </tr>`;
+    });
+    
+    html += `</tbody></table></div></div>
+    
+    <!-- Region 4 Summary Table -->
+    <div class="card p-4">
+        <div class="section-title">Region 4 Summary - All Departments</div>
+        <div class="section-subtitle">January & YTD performance metrics</div>
+        <table class="w-full">
+            <thead>
+                <tr>
+                    <th rowspan="2">Dept</th>
+                    <th rowspan="2">Account</th>
+                    <th colspan="4" class="text-center bg-blue-50 border-l">January</th>
+                    <th colspan="4" class="text-center bg-green-50 border-l">YTD</th>
+                </tr>
+                <tr>
+                    <th class="border-l bg-blue-50">TY Act</th>
+                    <th class="bg-blue-50">Index</th>
+                    <th class="bg-blue-50">Var $</th>
+                    <th class="bg-blue-50">YoY %</th>
+                    <th class="border-l bg-green-50">TY Act</th>
+                    <th class="bg-green-50">Index</th>
+                    <th class="bg-green-50">Var $</th>
+                    <th class="bg-green-50">YoY %</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+    
+    const allTotals = [...DATA.d38_totals, ...DATA.d40_totals, ...DATA.d49_totals];
+    const deptOrder = ['D38 - Pharmacy', 'D40 - OTC', 'D49 - Optical'];
+    deptOrder.forEach(dept => {
+        const deptTotals = allTotals.filter(t => t.Dept === dept);
+        deptTotals.forEach((t, i) => {
+            html += `<tr${i === 0 ? ' class="border-t-2 border-gray-300"' : ''}>
+                <td class="font-medium">${i === 0 ? dept : ''}</td>
+                <td>${t.Account}</td>
+                <td class="border-l">${fmt(t.TY_Act_SM, 'money')}</td>
+                <td>${pill(t.Index_Plan_SM)}</td>
+                <td class="${cc(t.Var_Plan_SM)}">${fmt(t.Var_Plan_SM, 'money')}</td>
+                <td class="${cc(t.Pct_Var_LY_SM)} font-semibold">${fmt(t.Pct_Var_LY_SM, 'pct')}</td>
+                <td class="border-l">${fmt(t.TY_Act_YTD, 'money')}</td>
+                <td>${pill(t.Index_Plan_YTD)}</td>
+                <td class="${cc(t.Var_Plan_YTD)}">${fmt(t.Var_Plan_YTD, 'money')}</td>
+                <td class="${cc(t.Pct_Var_LY_YTD)} font-semibold">${fmt(t.Pct_Var_LY_YTD, 'pct')}</td>
+            </tr>`;
+        });
+    });
+    
+    html += '</tbody></table></div>';
+    
+    // IMZ Journey Section
+    html += buildIMZSection();
+    
+    el.innerHTML = html;
+    renderOverviewCharts();
+    renderIMZCharts();
+    setTP(overviewTP());
+}
+
+function buildIMZSection() {
+    const imz = DATA.imz;
+    const totals = DATA.imz_totals;
+    
+    let html = `
+    <div class="card p-4 mb-5" style="border-left:4px solid #9333ea;">
+        <div class="section-title">&#128137; IMZ Journey FY26 - Region 4</div>
+        <div class="section-subtitle">Immunization performance by category (Flu, Expanded, COVID, Total)</div>
+        
+        <!-- IMZ KPIs -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+            <div class="text-center p-3 rounded-lg" style="background:#faf5ff;">
+                <div class="text-2xl font-bold" style="color:#9333ea;">${totals.Flu_YTD?.toLocaleString() || 0}</div>
+                <div class="text-xs text-gray-500">Flu YTD</div>
+                <div class="mt-1">${pill(totals.Flu_Index)}</div>
+            </div>
+            <div class="text-center p-3 rounded-lg" style="background:#faf5ff;">
+                <div class="text-2xl font-bold" style="color:#9333ea;">${totals.Expanded_YTD?.toLocaleString() || 0}</div>
+                <div class="text-xs text-gray-500">Expanded YTD</div>
+                <div class="mt-1">${pill(totals.Expanded_Index)}</div>
+            </div>
+            <div class="text-center p-3 rounded-lg" style="background:#faf5ff;">
+                <div class="text-2xl font-bold" style="color:#9333ea;">${totals.COVID_YTD?.toLocaleString() || 0}</div>
+                <div class="text-xs text-gray-500">COVID YTD</div>
+                <div class="mt-1">${pill(totals.COVID_Index)}</div>
+            </div>
+            <div class="text-center p-3 rounded-lg" style="background:#faf5ff;">
+                <div class="text-2xl font-bold" style="color:#9333ea;">${totals.Total_YTD?.toLocaleString() || 0}</div>
+                <div class="text-xs text-gray-500">Total IMZ YTD</div>
+                <div class="mt-1">${pill(totals.Total_Index)}</div>
+            </div>
+        </div>
+        
+        <!-- IMZ Charts -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-4">
+            <div><div class="text-sm font-semibold text-center mb-2">Flu Growth % by Market</div><div style="height:300px;"><canvas id="chIMZFluGrowth"></canvas></div></div>
+            <div><div class="text-sm font-semibold text-center mb-2">Expanded Growth % by Market</div><div style="height:300px;"><canvas id="chIMZExpGrowth"></canvas></div></div>
+        </div>
+        
+        <!-- IMZ Table -->
+        <div class="scroll-box">
+            <table class="w-full min-w-[1000px]">
+                <thead>
+                    <tr>
+                        <th rowspan="2">Market</th>
+                        <th rowspan="2">Director</th>
+                        <th colspan="3" class="text-center border-l" style="background:#9333ea;color:#fff">Flu</th>
+                        <th colspan="3" class="text-center border-l" style="background:#06b6d4;color:#fff">Expanded</th>
+                        <th colspan="3" class="text-center border-l" style="background:#f97316;color:#fff">COVID</th>
+                        <th colspan="3" class="text-center border-l" style="background:#1f2937;color:#fff">Total</th>
+                    </tr>
+                    <tr>
+                        <th class="border-l">YTD</th><th>Index</th><th>YoY %</th>
+                        <th class="border-l">YTD</th><th>Index</th><th>YoY %</th>
+                        <th class="border-l">YTD</th><th>Index</th><th>YoY %</th>
+                        <th class="border-l">YTD</th><th>Index</th><th>YoY %</th>
+                    </tr>
+                </thead>
+                <tbody>
+    `;
+    
+    // Sort by Total Index (best first)
+    const sorted = [...imz].sort((a, b) => (b.Total_Index || 0) - (a.Total_Index || 0));
+    sorted.forEach(r => {
+        html += `<tr>
+            <td class="font-medium">Market ${r.Market}</td>
+            <td class="text-sm text-gray-600">${r.Market_Director || ''}</td>
+            <td class="border-l text-center">${r.Flu_YTD?.toLocaleString() || 0}</td>
+            <td>${pill(r.Flu_Index)}</td>
+            <td class="${cc(r.Flu_Growth)} font-semibold">${fmt(r.Flu_Growth, 'pct')}</td>
+            <td class="border-l text-center">${r.Expanded_YTD?.toLocaleString() || 0}</td>
+            <td>${pill(r.Expanded_Index)}</td>
+            <td class="${cc(r.Expanded_Growth)} font-semibold">${fmt(r.Expanded_Growth, 'pct')}</td>
+            <td class="border-l text-center">${r.COVID_YTD?.toLocaleString() || 0}</td>
+            <td>${pill(r.COVID_Index)}</td>
+            <td class="${cc(r.COVID_Growth)} font-semibold">${fmt(r.COVID_Growth, 'pct')}</td>
+            <td class="border-l text-center">${r.Total_YTD?.toLocaleString() || 0}</td>
+            <td>${pill(r.Total_Index)}</td>
+            <td class="${cc(r.Total_Growth)} font-semibold">${fmt(r.Total_Growth, 'pct')}</td>
+        </tr>`;
+    });
+    
+    // Region 4 Total row
+    html += `<tr class="border-t-2 border-gray-400 font-bold" style="background:#f3f4f6;">
+        <td>Region 4 Total</td>
+        <td></td>
+        <td class="border-l text-center">${totals.Flu_YTD?.toLocaleString() || 0}</td>
+        <td>${pill(totals.Flu_Index)}</td>
+        <td>-</td>
+        <td class="border-l text-center">${totals.Expanded_YTD?.toLocaleString() || 0}</td>
+        <td>${pill(totals.Expanded_Index)}</td>
+        <td>-</td>
+        <td class="border-l text-center">${totals.COVID_YTD?.toLocaleString() || 0}</td>
+        <td>${pill(totals.COVID_Index)}</td>
+        <td>-</td>
+        <td class="border-l text-center">${totals.Total_YTD?.toLocaleString() || 0}</td>
+        <td>${pill(totals.Total_Index)}</td>
+        <td>-</td>
+    </tr>`;
+    
+    html += '</tbody></table></div></div>';
+    return html;
+}
+
+function renderIMZCharts() {
+    const imz = DATA.imz;
+    
+    // Sort by Flu Growth (lowest first for horizontal bar)
+    const fluSorted = [...imz].sort((a, b) => (a.Flu_Growth || 0) - (b.Flu_Growth || 0));
+    const fluLabels = fluSorted.map(r => 'Mkt ' + r.Market);
+    const fluData = fluSorted.map(r => r.Flu_Growth || 0);
+    
+    const expSorted = [...imz].sort((a, b) => (a.Expanded_Growth || 0) - (b.Expanded_Growth || 0));
+    const expLabels = expSorted.map(r => 'Mkt ' + r.Market);
+    const expData = expSorted.map(r => r.Expanded_Growth || 0);
+    
+    const horizOpts = {
+        responsive: true,
+        maintainAspectRatio: false,
+        indexAxis: 'y',
+        plugins: {
+            legend: { display: false },
+            datalabels: { anchor: 'end', align: 'end', font: { size: 9, weight: 'bold' }, formatter: v => (v >= 0 ? '+' : '') + v.toFixed(1) + '%', color: '#374151', display: 'auto' }
+        },
+        scales: {
+            x: { ticks: { callback: v => v + '%' } },
+            y: { grid: { display: false } }
+        }
+    };
+    
+    mk('chIMZFluGrowth', {
+        type: 'bar',
+        data: { labels: fluLabels, datasets: [{ data: fluData, backgroundColor: fluData.map(v => v >= 0 ? C.green : C.red) }] },
+        options: horizOpts
+    });
+    
+    mk('chIMZExpGrowth', {
+        type: 'bar',
+        data: { labels: expLabels, datasets: [{ data: expData, backgroundColor: expData.map(v => v >= 0 ? C.green : C.red) }] },
+        options: horizOpts
+    });
+}
+
+function renderOverviewCharts() {
+    const depts = ['d38', 'd40', 'd49'];
+    const deptNames = ['Pharmacy', 'OTC', 'Optical'];
+    const chartColors = [C.blue, C.spark, C.green];
+    
+    const salesIdx_SM = depts.map(d => getTotal(d, 'Net Sales').Index_Plan_SM || 0);
+    const salesIdx_YTD = depts.map(d => getTotal(d, 'Net Sales').Index_Plan_YTD || 0);
+    const salesYoY_SM = depts.map(d => getTotal(d, 'Net Sales').Pct_Var_LY_SM || 0);
+    const salesYoY_YTD = depts.map(d => getTotal(d, 'Net Sales').Pct_Var_LY_YTD || 0);
+    
+    const idxOpts = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            datalabels: { anchor: 'end', align: 'end', font: { size: 11, weight: 'bold' }, formatter: v => v.toFixed(1) + '%', color: '#374151' }
+        },
+        scales: {
+            y: { min: 80, max: 110, ticks: { callback: v => v + '%' } },
+            x: { grid: { display: false } }
+        }
+    };
+    
+    const yoyOpts = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            datalabels: { anchor: 'end', align: 'end', font: { size: 11, weight: 'bold' }, formatter: v => (v >= 0 ? '+' : '') + v.toFixed(1) + '%', color: '#374151' }
+        },
+        scales: {
+            y: { ticks: { callback: v => v + '%' } },
+            x: { grid: { display: false } }
+        }
+    };
+    
+    mk('chJanIdxNS', {
+        type: 'bar',
+        data: { labels: deptNames, datasets: [{ data: salesIdx_SM, backgroundColor: chartColors }] },
+        options: idxOpts
+    });
+    
+    mk('chYtdIdxNS', {
+        type: 'bar',
+        data: { labels: deptNames, datasets: [{ data: salesIdx_YTD, backgroundColor: chartColors }] },
+        options: idxOpts
+    });
+    
+    mk('chJanYoY', {
+        type: 'bar',
+        data: { labels: deptNames, datasets: [{ data: salesYoY_SM, backgroundColor: chartColors }] },
+        options: yoyOpts
+    });
+    
+    mk('chYtdYoY', {
+        type: 'bar',
+        data: { labels: deptNames, datasets: [{ data: salesYoY_YTD, backgroundColor: chartColors }] },
+        options: yoyOpts
+    });
+    
+    // Scripts charts - market level (horizontal bar)
+    const d38Scr = DATA.d38.filter(r => r.Account === 'Scripts').sort((a,b) => (a.Index_Plan_SM||0) - (b.Index_Plan_SM||0));
+    const scrLabels = d38Scr.map(r => 'Mkt ' + r['Market No.']);
+    const scrIdxSM = d38Scr.map(r => r.Index_Plan_SM || 0);
+    const scrIdxYTD = d38Scr.map(r => r.Index_Plan_YTD || 0);
+    
+    const horizOpts = {
+        responsive: true,
+        maintainAspectRatio: false,
+        indexAxis: 'y',
+        plugins: {
+            legend: { display: false },
+            datalabels: { anchor: 'end', align: 'end', font: { size: 9, weight: 'bold' }, formatter: v => v.toFixed(1) + '%', color: '#374151', display: 'auto' }
+        },
+        scales: {
+            x: { min: 90, max: 110, ticks: { callback: v => v + '%' } },
+            y: { grid: { display: false } }
+        }
+    };
+    
+    mk('chJanScIdx', {
+        type: 'bar',
+        data: { labels: scrLabels, datasets: [{ data: scrIdxSM, backgroundColor: scrIdxSM.map(v => v >= 100 ? C.green : v >= 95 ? C.spark : C.red) }] },
+        options: horizOpts
+    });
+    
+    mk('chYtdScIdx', {
+        type: 'bar',
+        data: { labels: scrLabels, datasets: [{ data: scrIdxYTD, backgroundColor: scrIdxYTD.map(v => v >= 100 ? C.green : v >= 95 ? C.spark : C.red) }] },
+        options: horizOpts
+    });
+}
+
+function overviewTP() {
+    const tp = [];
+    tp.push({section: '&#128202; Executive Summary'});
+    
+    const d38_sales = getTotal('d38', 'Net Sales');
+    const d38_oi = getTotal('d38', 'Operating Income');
+    const d38_scripts = getTotal('d38', 'Scripts');
+    const d40_sales = getTotal('d40', 'Net Sales');
+    const d40_oi = getTotal('d40', 'Operating Income');
+    const d49_sales = getTotal('d49', 'Net Sales');
+    const d49_oi = getTotal('d49', 'Operating Income');
+    
+    // D38 Pharmacy insights
+    tp.push({section: 'D38 Pharmacy'});
+    if (d38_sales.Index_Plan_SM >= 100) {
+        tp.push({type: 'normal', text: `"<strong>D38 Pharmacy</strong> delivered a solid January for Region 4 — Sales indexed at <strong>${fmt(d38_sales.Index_Plan_SM, 'idx')}</strong> to plan with <strong>${fmt(d38_sales.Pct_Var_LY_SM, 'pct')}</strong> YoY."`});
+    } else {
+        tp.push({type: 'caution', text: `"<strong>D38 Pharmacy</strong> January Sales came in at <strong>${fmt(d38_sales.Index_Plan_SM, 'idx')}</strong> to plan for Region 4. We're working to close the gap."`});
+    }
+    if (d38_oi.Pct_Var_LY_SM > 15) {
+        tp.push({type: 'highlight', text: `"D38 Operating Income grew <strong>${fmt(d38_oi.Pct_Var_LY_SM, 'pct')}</strong> YoY in January — margin expansion is a bright spot."`});
+    } else if (d38_oi.Pct_Var_LY_SM < 0) {
+        tp.push({type: 'caution', text: `"D38 Operating Income declined <strong>${fmt(d38_oi.Pct_Var_LY_SM, 'pct')}</strong> YoY in January."`});
+    }
+    if (d38_scripts.Index_Plan_SM) {
+        tp.push({type: d38_scripts.Index_Plan_SM >= 100 ? 'highlight' : 'caution', text: `"D38 Scripts indexed at <strong>${fmt(d38_scripts.Index_Plan_SM, 'idx')}</strong> to plan in January (<strong>${fmt(d38_scripts.Pct_Var_LY_SM, 'pct')}</strong> YoY)."`});
+    }
+    
+    // D40 OTC insights
+    tp.push({section: 'D40 OTC'});
+    if (d40_sales.Index_Plan_SM >= 100) {
+        tp.push({type: 'normal', text: `"<strong>D40 OTC</strong> delivered a solid January — Sales indexed at <strong>${fmt(d40_sales.Index_Plan_SM, 'idx')}</strong> to plan."`});
+    } else {
+        tp.push({type: 'caution', text: `"<strong>D40 OTC</strong> January Sales at <strong>${fmt(d40_sales.Index_Plan_SM, 'idx')}</strong> to plan — opportunity to improve."`});
+    }
+    if (d40_oi.Pct_Var_LY_SM > 0) {
+        tp.push({type: 'highlight', text: `"D40 Operating Income up <strong>${fmt(d40_oi.Pct_Var_LY_SM, 'pct')}</strong> YoY."`});
+    } else if (d40_oi.Pct_Var_LY_SM < 0) {
+        tp.push({type: 'caution', text: `"D40 Operating Income down <strong>${fmt(d40_oi.Pct_Var_LY_SM, 'pct')}</strong> YoY."`});
+    }
+    
+    // D49 Optical insights
+    tp.push({section: 'D49 Optical'});
+    if (d49_sales.Index_Plan_SM >= 100) {
+        tp.push({type: 'highlight', text: `"<strong>D49 Optical</strong> outperformed in January — Sales at <strong>${fmt(d49_sales.Index_Plan_SM, 'idx')}</strong> to plan, <strong>${fmt(d49_sales.Pct_Var_LY_SM, 'pct')}</strong> YoY!"`});
+    } else {
+        tp.push({type: 'caution', text: `"<strong>D49 Optical</strong> January Sales at <strong>${fmt(d49_sales.Index_Plan_SM, 'idx')}</strong> to plan."`});
+    }
+    if (d49_oi.Pct_Var_LY_SM > 0) {
+        tp.push({type: 'highlight', text: `"D49 Operating Income grew <strong>${fmt(d49_oi.Pct_Var_LY_SM, 'pct')}</strong> YoY."`});
+    } else if (d49_oi.Pct_Var_LY_SM < 0) {
+        tp.push({type: 'caution', text: `"D49 Operating Income declined <strong>${fmt(d49_oi.Pct_Var_LY_SM, 'pct')}</strong> YoY."`});
+    }
+    
+    // Market highlights
+    tp.push({section: '&#128205; Market Highlights'});
+    
+    // Find best and worst performing markets
+    const d38Sales = DATA.d38.filter(r => r.Account === 'Net Sales');
+    const bestMkt = d38Sales.reduce((a, b) => ((a.Index_Plan_SM||0) > (b.Index_Plan_SM||0)) ? a : b);
+    const worstMkt = d38Sales.reduce((a, b) => ((a.Index_Plan_SM||0) < (b.Index_Plan_SM||0)) ? a : b);
+    
+    if (bestMkt && bestMkt.Index_Plan_SM >= 100) {
+        tp.push({type: 'highlight', text: `"<strong>Market ${bestMkt['Market No.']}</strong> led Region 4 in D38 at <strong>${fmt(bestMkt.Index_Plan_SM, 'idx')}</strong> to plan — we're scaling their playbook."`});
+    }
+    if (worstMkt && worstMkt.Index_Plan_SM < 100) {
+        tp.push({type: 'caution', text: `"<strong>Market ${worstMkt['Market No.']}</strong> is our biggest D38 gap at <strong>${fmt(worstMkt.Index_Plan_SM, 'idx')}</strong> to plan."`});
+    }
+    
+    // IMZ Highlights
+    tp.push({section: '&#128137; IMZ Journey'});
+    const imzTotals = DATA.imz_totals;
+    const imzData = DATA.imz;
+    
+    tp.push({type: imzTotals.Total_Index >= 100 ? 'highlight' : 'normal', text: `"Region 4 Total IMZ at <strong>${fmt(imzTotals.Total_Index, 'idx')}</strong> to target with <strong>${(imzTotals.Total_YTD||0).toLocaleString()}</strong> immunizations YTD."`});
+    
+    if (imzTotals.Flu_Index >= 100) {
+        tp.push({type: 'highlight', text: `"Flu at <strong>${fmt(imzTotals.Flu_Index, 'idx')}</strong> to target — strong execution!"`});
+    } else {
+        tp.push({type: 'caution', text: `"Flu at <strong>${fmt(imzTotals.Flu_Index, 'idx')}</strong> to target — opportunity to close the gap."`});
+    }
+    
+    // Best IMZ market
+    const bestIMZ = imzData.reduce((a, b) => ((a.Total_Index||0) > (b.Total_Index||0)) ? a : b);
+    const worstIMZ = imzData.reduce((a, b) => ((a.Total_Index||0) < (b.Total_Index||0)) ? a : b);
+    
+    if (bestIMZ && bestIMZ.Total_Index >= 100) {
+        tp.push({type: 'highlight', text: `"<strong>Market ${bestIMZ.Market}</strong> leads IMZ at <strong>${fmt(bestIMZ.Total_Index, 'idx')}</strong> to target."`});
+    }
+    if (worstIMZ && worstIMZ.Total_Index < 100) {
+        tp.push({type: 'caution', text: `"<strong>Market ${worstIMZ.Market}</strong> needs IMZ focus at <strong>${fmt(worstIMZ.Total_Index, 'idx')}</strong> to target."`});
+    }
+    
+    tp.push({type: 'normal', text: '"Let me walk you through each department for deeper context."'});
+    
+    return tp;
+}
+
+// ================================================================
+// DEPARTMENT TABS
+// ================================================================
+function renderDeptTab(deptKey) {
+    const deptNames = {'d38': 'D38 - Pharmacy', 'd40': 'D40 - OTC', 'd49': 'D49 - Optical'};
+    const deptColors = {'d38': C.blue, 'd40': C.spark, 'd49': C.green};
+    const deptName = deptNames[deptKey];
+    const deptColor = deptColors[deptKey];
+    const el = document.getElementById('tab-' + deptKey);
+    const data = DATA[deptKey];
+    const totals = DATA[deptKey + '_totals'];
+    const markets = DATA.markets;
+    
+    const salesTotal = totals.find(t => t.Account === 'Net Sales') || {};
+    const oiTotal = totals.find(t => t.Account === 'Operating Income') || {};
+    
+    let html = `
+    <div class="card p-4 mb-5" style="border-left:4px solid ${deptColor}">
+        <div class="section-title">${deptName} — Region 4 Summary</div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="text-center p-3 rounded-lg" style="background:#f0f4ff;">
+                <div class="text-2xl font-bold" style="color:${deptColor}">${fmt(salesTotal.TY_Act_SM, 'money')}</div>
+                <div class="text-xs text-gray-500">Net Sales (Jan)</div>
+                <div class="text-sm ${cc(salesTotal.Pct_Var_LY_SM)} font-semibold">${fmt(salesTotal.Pct_Var_LY_SM, 'pct')} YoY</div>
+                <div class="mt-1">${pill(salesTotal.Index_Plan_SM)}</div>
+            </div>
+            <div class="text-center p-3 rounded-lg" style="background:#f0f4ff;">
+                <div class="text-2xl font-bold" style="color:${deptColor}">${fmt(salesTotal.TY_Act_YTD, 'money')}</div>
+                <div class="text-xs text-gray-500">Net Sales (YTD)</div>
+                <div class="text-sm ${cc(salesTotal.Pct_Var_LY_YTD)} font-semibold">${fmt(salesTotal.Pct_Var_LY_YTD, 'pct')} YoY</div>
+                <div class="mt-1">${pill(salesTotal.Index_Plan_YTD)}</div>
+            </div>
+            <div class="text-center p-3 rounded-lg" style="background:#fffbeb;">
+                <div class="text-2xl font-bold" style="color:#854d0e;">${fmt(oiTotal.TY_Act_SM, 'money')}</div>
+                <div class="text-xs text-gray-500">Op Income (Jan)</div>
+                <div class="text-sm ${cc(oiTotal.Pct_Var_LY_SM)} font-semibold">${fmt(oiTotal.Pct_Var_LY_SM, 'pct')} YoY</div>
+                <div class="mt-1">${pill(oiTotal.Index_Plan_SM)}</div>
+            </div>
+            <div class="text-center p-3 rounded-lg" style="background:#fffbeb;">
+                <div class="text-2xl font-bold" style="color:#854d0e;">${fmt(oiTotal.TY_Act_YTD, 'money')}</div>
+                <div class="text-xs text-gray-500">Op Income (YTD)</div>
+                <div class="text-sm ${cc(oiTotal.Pct_Var_LY_YTD)} font-semibold">${fmt(oiTotal.Pct_Var_LY_YTD, 'pct')} YoY</div>
+                <div class="mt-1">${pill(oiTotal.Index_Plan_YTD)}</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+        <div class="card p-4"><div class="section-title">January — Net Sales Index by Market</div><div style="height:350px"><canvas id="ch${deptKey}JanIdx"></canvas></div></div>
+        <div class="card p-4"><div class="section-title">YTD — Net Sales Index by Market</div><div style="height:350px"><canvas id="ch${deptKey}YtdIdx"></canvas></div></div>
+        <div class="card p-4"><div class="section-title">January — Net Sales YoY % by Market</div><div style="height:350px"><canvas id="ch${deptKey}JanYoY"></canvas></div></div>
+        <div class="card p-4"><div class="section-title">YTD — Net Sales YoY % by Market</div><div style="height:350px"><canvas id="ch${deptKey}YtdYoY"></canvas></div></div>
+    </div>
+    
+    <div class="card p-4 mb-5">
+        <div class="section-title">${deptName} — Market Detail</div>
+        <div class="section-subtitle">All markets in Region 4 sorted by January Index to Plan (best first)</div>
+        <div class="scroll-box">
+            <table class="w-full min-w-[1100px]">
+                <thead>
+                    <tr>
+                        <th rowspan="2">Market</th>
+                        <th rowspan="2">Account</th>
+                        <th colspan="4" class="text-center bg-blue-50 border-l">January</th>
+                        <th colspan="4" class="text-center bg-green-50 border-l">YTD</th>
+                    </tr>
+                    <tr>
+                        <th class="border-l bg-blue-50">TY Act</th>
+                        <th class="bg-blue-50">Index</th>
+                        <th class="bg-blue-50">Var $</th>
+                        <th class="bg-blue-50">YoY %</th>
+                        <th class="border-l bg-green-50">TY Act</th>
+                        <th class="bg-green-50">Index</th>
+                        <th class="bg-green-50">Var $</th>
+                        <th class="bg-green-50">YoY %</th>
+                    </tr>
+                </thead>
+                <tbody>
+    `;
+    
+    // Group by market, sort by sales index (best first)
+    const salesByMkt = data.filter(r => r.Account === 'Net Sales').sort((a, b) => (b.Index_Plan_SM || 0) - (a.Index_Plan_SM || 0));
+    const mktOrder = salesByMkt.map(r => r['Market No.']);
+    
+    mktOrder.forEach((mkt, mi) => {
+        const mktData = data.filter(r => r['Market No.'] === mkt);
+        mktData.forEach((r, i) => {
+            html += `<tr${i === 0 ? ' class="border-t-2 border-gray-200"' : ''}>
+                <td class="font-medium">${i === 0 ? 'Market ' + mkt : ''}</td>
+                <td>${r.Account}</td>
+                <td class="border-l">${fmt(r.TY_Act_SM, 'money')}</td>
+                <td>${pill(r.Index_Plan_SM||0)}</td>
+                <td class="${cc(r.Var_Plan_SM)}">${fmt(r.Var_Plan_SM, 'money')}</td>
+                <td class="${cc(r.Pct_Var_LY_SM||0)} font-semibold">${fmt(r.Pct_Var_LY_SM||0, 'pct')}</td>
+                <td class="border-l">${fmt(r.TY_Act_YTD, 'money')}</td>
+                <td>${pill(r.Index_Plan_YTD||0)}</td>
+                <td class="${cc(r.Var_Plan_YTD)}">${fmt(r.Var_Plan_YTD, 'money')}</td>
+                <td class="${cc(r.Pct_Var_LY_YTD||0)} font-semibold">${fmt(r.Pct_Var_LY_YTD||0, 'pct')}</td>
+            </tr>`;
+        });
+    });
+    
+    html += `</tbody></table></div></div>
+    
+    <div class="card p-4">
+        <div class="section-title">${deptName} — Region 4 Totals</div>
+        <table class="w-full">
+            <thead>
+                <tr>
+                    <th>Account</th>
+                    <th>TY Act (Jan)</th>
+                    <th>Plan (Jan)</th>
+                    <th>Index</th>
+                    <th>LY Act</th>
+                    <th>YoY %</th>
+                    <th>TY Act (YTD)</th>
+                    <th>Plan (YTD)</th>
+                    <th>Index</th>
+                    <th>YoY %</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+    
+    totals.forEach(t => {
+        html += `<tr>
+            <td class="font-medium">${t.Account}</td>
+            <td>${fmt(t.TY_Act_SM, 'money')}</td>
+            <td>${fmt(t.TY_Plan_SM, 'money')}</td>
+            <td>${pill(t.Index_Plan_SM)}</td>
+            <td>${fmt(t.LY_Act_SM, 'money')}</td>
+            <td class="${cc(t.Pct_Var_LY_SM)} font-semibold">${fmt(t.Pct_Var_LY_SM, 'pct')}</td>
+            <td>${fmt(t.TY_Act_YTD, 'money')}</td>
+            <td>${fmt(t.TY_Plan_YTD, 'money')}</td>
+            <td>${pill(t.Index_Plan_YTD)}</td>
+            <td class="${cc(t.Pct_Var_LY_YTD)} font-semibold">${fmt(t.Pct_Var_LY_YTD, 'pct')}</td>
+        </tr>`;
+    });
+    
+    html += '</tbody></table></div>';
+    
+    el.innerHTML = html;
+    renderDeptCharts(deptKey, data);
+    setTP(deptTP(deptKey));
+}
+
+function renderDeptCharts(deptKey, data) {
+    const salesData = data.filter(r => r.Account === 'Net Sales').sort((a, b) => ((a.Index_Plan_SM || 0)) - ((b.Index_Plan_SM || 0)));
+    const labels = salesData.map(r => 'Mkt ' + r['Market No.']);
+    const idxDataSM = salesData.map(r => r.Index_Plan_SM || 0);
+    const idxDataYTD = salesData.map(r => r.Index_Plan_YTD || 0);
+    const yoyDataSM = salesData.map(r => r.Pct_Var_LY_SM || 0);
+    const yoyDataYTD = salesData.map(r => r.Pct_Var_LY_YTD || 0);
+    
+    const horizOpts = {
+        responsive: true,
+        maintainAspectRatio: false,
+        indexAxis: 'y',
+        plugins: {
+            legend: { display: false },
+            datalabels: { anchor: 'end', align: 'end', font: { size: 10, weight: 'bold' }, formatter: v => v.toFixed(1) + '%', color: '#374151', display: 'auto' }
+        },
+        scales: {
+            x: { ticks: { callback: v => v + '%' } },
+            y: { grid: { display: false } }
+        }
+    };
+    
+    const yoyOpts = {
+        ...horizOpts,
+        plugins: { ...horizOpts.plugins, datalabels: { ...horizOpts.plugins.datalabels, formatter: v => (v >= 0 ? '+' : '') + v.toFixed(1) + '%' } }
+    };
+    
+    mk('ch' + deptKey + 'JanIdx', {
+        type: 'bar',
+        data: { labels, datasets: [{ data: idxDataSM, backgroundColor: idxDataSM.map(v => v >= 100 ? C.green : v >= 95 ? C.spark : C.red) }] },
+        options: horizOpts
+    });
+    
+    mk('ch' + deptKey + 'YtdIdx', {
+        type: 'bar',
+        data: { labels, datasets: [{ data: idxDataYTD, backgroundColor: idxDataYTD.map(v => v >= 100 ? C.green : v >= 95 ? C.spark : C.red) }] },
+        options: horizOpts
+    });
+    
+    mk('ch' + deptKey + 'JanYoY', {
+        type: 'bar',
+        data: { labels, datasets: [{ data: yoyDataSM, backgroundColor: yoyDataSM.map(v => v >= 0 ? C.green : C.red) }] },
+        options: yoyOpts
+    });
+    
+    mk('ch' + deptKey + 'YtdYoY', {
+        type: 'bar',
+        data: { labels, datasets: [{ data: yoyDataYTD, backgroundColor: yoyDataYTD.map(v => v >= 0 ? C.green : C.red) }] },
+        options: yoyOpts
+    });
+}
+
+function deptTP(deptKey) {
+    const deptNames = {'d38': 'D38 Pharmacy', 'd40': 'D40 OTC', 'd49': 'D49 Optical'};
+    const deptName = deptNames[deptKey];
+    const tp = [];
+    
+    const salesTotal = getTotal(deptKey, 'Net Sales');
+    const oiTotal = getTotal(deptKey, 'Operating Income');
+    const data = DATA[deptKey];
+    const salesByMkt = data.filter(r => r.Account === 'Net Sales');
+    
+    tp.push({section: '&#128202; ' + deptName + ' Performance'});
+    
+    tp.push({type: salesTotal.Index_Plan_SM >= 100 ? 'normal' : 'caution', text: `"In January, ${deptName} Sales indexed at <strong>${fmt(salesTotal.Index_Plan_SM, 'idx')}</strong> to plan for Region 4 with <strong>${fmt(salesTotal.Pct_Var_LY_SM, 'pct')}</strong> YoY."`});
+    tp.push({type: oiTotal.Index_Plan_SM >= 100 ? 'highlight' : 'caution', text: `"January Operating Income indexed at <strong>${fmt(oiTotal.Index_Plan_SM, 'idx')}</strong> to plan, <strong>${fmt(oiTotal.Pct_Var_LY_SM, 'pct')}</strong> YoY."`});
+    tp.push({type: 'normal', text: `"On a YTD basis, Sales is at <strong>${fmt(salesTotal.Index_Plan_YTD, 'idx')}</strong> to plan and Operating Income at <strong>${fmt(oiTotal.Index_Plan_YTD, 'idx')}</strong>."`});
+    
+    // Scripts for D38
+    if (deptKey === 'd38') {
+        const scrTotal = getTotal('d38', 'Scripts');
+        if (scrTotal.Index_Plan_SM) {
+            tp.push({type: scrTotal.Index_Plan_SM >= 100 ? 'highlight' : 'caution', text: `"Scripts indexed at <strong>${fmt(scrTotal.Index_Plan_SM, 'idx')}</strong> in January (<strong>${fmt(scrTotal.Pct_Var_LY_SM, 'pct')}</strong> YoY)."`});
+        }
+    }
+    
+    tp.push({section: '&#128205; Market Highlights'});
+    
+    // Find best and worst markets
+    const bestMkt = salesByMkt.reduce((a, b) => ((a.Index_Plan_SM||0) > (b.Index_Plan_SM||0)) ? a : b);
+    const worstMkt = salesByMkt.reduce((a, b) => ((a.Index_Plan_SM||0) < (b.Index_Plan_SM||0)) ? a : b);
+    
+    if (worstMkt && worstMkt.Index_Plan_SM < 100) {
+        tp.push({type: 'caution', text: `"Biggest January gap: <strong>Market ${worstMkt['Market No.']}</strong> at ${fmt(worstMkt.Index_Plan_SM, 'idx')} to plan."`});
+    }
+    if (bestMkt && bestMkt.Index_Plan_SM >= 100) {
+        tp.push({type: 'highlight', text: `"<strong>Market ${bestMkt['Market No.']}</strong> led Region 4 at ${fmt(bestMkt.Index_Plan_SM, 'idx')} — scaling their playbook."`});
+    }
+    
+    // Markets below plan
+    const belowPlan = salesByMkt.filter(r => (r.Index_Plan_SM || 0) < 100);
+    if (belowPlan.length > 0) {
+        tp.push({type: 'caution', text: `"<strong>${belowPlan.length}</strong> of ${salesByMkt.length} markets are below plan in January."`});
+    }
+    
+    tp.push({type: 'normal', text: '"Happy to take questions on specific markets."'});
+    
+    return tp;
+}
+
+// Initialize
+renderOverview();
+</script>
+</body>
+</html>
